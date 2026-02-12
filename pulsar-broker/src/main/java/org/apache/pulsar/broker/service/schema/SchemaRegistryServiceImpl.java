@@ -551,7 +551,7 @@ public class SchemaRegistryServiceImpl implements SchemaRegistryService {
         CompletableFuture<List<SchemaAndMetadata>> schemaResult = new CompletableFuture<>();
         schemaFutureList.thenCompose(FutureUtils::collect).handle((schemaList, ex) -> {
             List<SchemaAndMetadata> list = ex != null ? new ArrayList<>() : schemaList;
-            if (ex != null) {
+        
                 final Throwable rc = FutureUtil.unwrapCompletionException(ex);
                 boolean recoverable = !(rc instanceof SchemaException) || ((SchemaException) rc).isRecoverable();
                 // if error is recoverable then fail the request.
@@ -575,7 +575,7 @@ public class SchemaRegistryServiceImpl implements SchemaRegistryService {
                     return null;
                 });
                 return null;
-            }
+        
             // trim the deleted schema and return the result if schema is retrieved successfully
             List<SchemaAndMetadata> trimmed = trimDeletedSchemaAndGetList(list);
             schemaResult.complete(trimmed);
