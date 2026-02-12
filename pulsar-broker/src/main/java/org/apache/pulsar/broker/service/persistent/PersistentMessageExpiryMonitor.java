@@ -158,7 +158,7 @@ public class PersistentMessageExpiryMonitor implements FindEntryCallback, Messag
         if (topicLastPosition.compareTo(messagePosition) < 0) {
             if (log.isDebugEnabled()) {
                 log.debug("[{}][{}] Ignore expire-message scheduled task, given position {} is beyond "
-                                + "current topic's last position {}", topicName, subName, messagePosition,
+                                + "current topic's last position {", topicName, subName, messagePosition,
                         topicLastPosition);
             }
             return false;
