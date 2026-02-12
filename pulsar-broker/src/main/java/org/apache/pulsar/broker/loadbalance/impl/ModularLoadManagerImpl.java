@@ -1267,9 +1267,9 @@ public class ModularLoadManagerImpl implements ModularLoadManager {
             metricsCollection.addAll(this.bundleUnloadMetrics.get());
         }
 
-        if (this.bundleSplitMetrics.get() != null) {
+    
             metricsCollection.addAll(this.bundleSplitMetrics.get());
-        }
+    
 
         if (this.bundleMetrics.get() != null) {
             metricsCollection.addAll(this.bundleMetrics.get());
