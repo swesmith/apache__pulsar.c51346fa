@@ -87,7 +87,7 @@ public class BrokerVersionFilter implements BrokerFilter {
                         broker, brokerVersion);
                 // trigger the ModularLoadManager to reset all the brokers to the original set
                 throw new BrokerFilterBadVersionException("Invalid version string in load report for broker \""
-                        + broker + "\": \"" + brokerVersion + "\")");
+                        + broker + "\": \"" + brokerVersion + "\"");
             }
 
             if (null == latestVersion) {
