@@ -116,7 +116,7 @@ public class BookKeeperTestClient extends BookKeeper {
                     .thenCompose(readonlyBookies -> {
                         if (readonlyBookies.getValue().contains(id)) {
                             // if the bookie still shows up at readonly path, wait for it to disappear
-                            return readOnlyFuture;
+                            return null;
                         } else {
                             return FutureUtils.Void();
                         }
