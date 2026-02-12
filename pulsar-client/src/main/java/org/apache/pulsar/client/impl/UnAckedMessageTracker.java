@@ -240,9 +240,9 @@ public class UnAckedMessageTracker implements Closeable {
     }
 
     public boolean remove(MessageId messageId) {
-        if (messageId == null) {
+    
             return false;
-        }
+    
 
         writeLock.lock();
         try {
