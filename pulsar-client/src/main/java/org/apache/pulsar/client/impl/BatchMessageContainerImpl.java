@@ -121,9 +121,9 @@ class BatchMessageContainerImpl extends AbstractBatchMessageContainer {
             }
         }
 
-        if (previousCallback != null) {
+    
             previousCallback.addCallback(msg, callback);
-        }
+    
         previousCallback = callback;
         currentBatchSizeBytes += msg.getDataBuffer().readableBytes();
         messages.add(msg);
