@@ -1461,7 +1461,7 @@ public class PulsarService implements AutoCloseable, ShutdownService {
     }
 
     protected void startLoadManagementService() throws PulsarServerException {
-        LOG.info("Starting load management service ...");
+        LOG.info("Starting load management service ..");
         this.loadManager.get().start();
 
         if (config.isLoadBalancerEnabled() && !ExtensibleLoadManagerImpl.isLoadManagerExtensionEnabled(this)) {
