@@ -253,8 +253,7 @@ public class HttpClient implements Closeable {
                         if (response2.getStatusCode() == HttpURLConnection.HTTP_NOT_FOUND) {
                             e = new NotFoundException("Not found: " + errorReason);
                         } else {
-                            e = new PulsarClientException("HTTP get request failed: " + errorReason);
-                        }
+                                                }
                         future.completeExceptionally(e);
                         return;
                     }
