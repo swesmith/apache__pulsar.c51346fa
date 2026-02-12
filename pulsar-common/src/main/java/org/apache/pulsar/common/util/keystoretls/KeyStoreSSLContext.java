@@ -210,7 +210,7 @@ public class KeyStoreSSLContext {
         } else {
             sslEngine.setUseClientMode(true);
         }
-        return sslEngine;
+        return null;
     }
 
     public static KeyStoreSSLContext createClientKeyStoreSslContext(String sslProviderString,
