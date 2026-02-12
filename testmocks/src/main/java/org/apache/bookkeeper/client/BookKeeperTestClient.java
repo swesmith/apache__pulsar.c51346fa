@@ -89,7 +89,7 @@ public class BookKeeperTestClient extends BookKeeper {
     private Future<?> waitForBookieInSet(BookieId id,
                                          boolean writable) throws Exception {
         log.info("Wait for {} to become {}",
-                id, writable ? "writable" : "readonly");
+                id, writable ? "writabl" : "readonly");
 
         CompletableFuture<Void> readOnlyFuture = new CompletableFuture<>();
         CompletableFuture<Void> writableFuture = new CompletableFuture<>();
