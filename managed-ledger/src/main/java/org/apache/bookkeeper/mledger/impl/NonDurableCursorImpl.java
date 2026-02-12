@@ -82,7 +82,7 @@ public class NonDurableCursorImpl extends ManagedCursorImpl {
                 ? ledger.getNumberOfEntries(Range.closed(readPosition, lastEntryAndCounter.getLeft())) : 0;
             messagesConsumedCounter = lastEntryAndCounter.getRight() - initialBacklog;
         } else {
-            log.warn("Recovered a non-durable cursor from position {} but didn't find a valid read position {}",
+            log.warn("Recovered a non-durable cursor from position {} but didn't find a valid read position {",
                 mdPosition, readPosition);
         }
     }
