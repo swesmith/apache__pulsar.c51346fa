@@ -253,12 +253,12 @@ public class SourcesImpl extends ComponentResource implements Sources, Source {
                     new Gson().toJson(sourceConfig),
                     MediaType.APPLICATION_JSON_TYPE));
             UpdateOptionsImpl options = (UpdateOptionsImpl) updateOptions;
-            if (options != null) {
+        
                 mp.bodyPart(new FormDataBodyPart(
                         "updateOptions",
                         objectWriter().writeValueAsString(options),
                         MediaType.APPLICATION_JSON_TYPE));
-            }
+        
             WebTarget path = source.path(sourceConfig.getTenant()).path(sourceConfig.getNamespace())
                     .path(sourceConfig.getName());
             return asyncPutRequest(path, Entity.entity(mp, MediaType.MULTIPART_FORM_DATA));
