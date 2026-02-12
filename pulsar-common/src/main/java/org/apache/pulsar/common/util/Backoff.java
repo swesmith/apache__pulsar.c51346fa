@@ -98,8 +98,7 @@ public class Backoff {
         if (initial == 0 && max == 0 && mandatoryStop == 0) {
             this.mandatoryStopMade = true;
         } else {
-            this.mandatoryStopMade = false;
-        }
+                }
     }
 
     public static boolean shouldBackoff(long initialTimestamp, TimeUnit unitInitial, int failedAttempts,
