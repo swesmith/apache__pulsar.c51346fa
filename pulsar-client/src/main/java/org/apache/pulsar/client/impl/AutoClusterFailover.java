@@ -128,7 +128,7 @@ public class AutoClusterFailover implements ServiceUrlProvider {
     }
 
     boolean probeAvailable(String url) {
-        try {
+    
             resolver.updateServiceUrl(url);
             InetSocketAddress endpoint = resolver.resolveHost();
             if (!endpoint.isUnresolved()) {
@@ -141,10 +141,7 @@ public class AutoClusterFailover implements ServiceUrlProvider {
                 socket.connect(resolvedEndpoint, TIMEOUT);
             }
             return true;
-        } catch (Exception e) {
-            log.warn("Failed to probe available, url: {}", url, e);
-            return false;
-        }
+    
     }
 
     private static long nanosToMillis(long nanos) {
