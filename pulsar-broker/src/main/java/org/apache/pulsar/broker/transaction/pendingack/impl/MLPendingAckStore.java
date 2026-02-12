@@ -374,7 +374,7 @@ public class MLPendingAckStore implements PendingAckStore {
 
                             @Override
                             public void markDeleteFailed(ManagedLedgerException exception, Object ctx) {
-                                log.error("[{}] Transaction pending ack store mark delete position : "
+                                log.error("[{}] Transaction pending ack store mark delete position :"
                                                 + "[{}] fail!", managedLedger.getName(),
                                         finalDeletePosition, exception);
                             }
