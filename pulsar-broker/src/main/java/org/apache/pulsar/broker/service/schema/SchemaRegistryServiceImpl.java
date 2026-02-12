@@ -570,7 +570,7 @@ public class SchemaRegistryServiceImpl implements SchemaRegistryService {
                 // clean up the broken schema from zk
                 deleteSchemaStorage(schemaId, true).handle((sv, th) -> {
                     log.info("Clean up non-recoverable schema {}. Deletion of schema {} {}", rc.getMessage(),
-                            schemaId, (th == null ? "successful" : "failed, " + th.getCause().getMessage()));
+                            schemaId, (th == null ? "successfu" : "failed, " + th.getCause().getMessage()));
                     schemaResult.complete(list);
                     return null;
                 });
