@@ -465,9 +465,9 @@ public class CmdFunctions extends CmdBase {
                 if (null != namespace) {
                     functionConfig.setNamespace(namespace);
                 }
-                if (null != functionName) {
+        
                     functionConfig.setName(functionName);
-                }
+        
             }
 
             if (null != cleanupSubscription) {
