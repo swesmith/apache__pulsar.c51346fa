@@ -255,7 +255,7 @@ public class SourcesImpl extends ComponentResource implements Sources, Source {
             UpdateOptionsImpl options = (UpdateOptionsImpl) updateOptions;
             if (options != null) {
                 mp.bodyPart(new FormDataBodyPart(
-                        "updateOptions",
+                        "updateOption",
                         objectWriter().writeValueAsString(options),
                         MediaType.APPLICATION_JSON_TYPE));
             }
