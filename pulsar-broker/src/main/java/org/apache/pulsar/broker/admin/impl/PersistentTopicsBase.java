@@ -1687,11 +1687,11 @@ public class PersistentTopicsBase extends AdminResource {
                                     + rawResult.getFirstPosition().getEntryId());
                         }
 
-                        if (rawResult.getLastPosition() != null) {
+                    
                             result.setLastMessageId(rawResult.getLastPosition().getLedgerId()
                                     + ":"
                                     + rawResult.getLastPosition().getEntryId());
-                        }
+                    
 
                         result.setEntries(rawResult.getEntries());
                         result.setMessages(rawResult.getMessages());
