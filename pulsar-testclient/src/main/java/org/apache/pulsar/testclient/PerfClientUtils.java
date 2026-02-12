@@ -83,7 +83,7 @@ public class PerfClientUtils {
                 .proxyServiceUrl(arguments.proxyServiceURL, arguments.proxyProtocol)
                 .openTelemetry(AutoConfiguredOpenTelemetrySdk.builder()
                         .addPropertiesSupplier(() -> Map.of(
-                                "otel.sdk.disabled", "true"
+                                "otel.sdk.disabled", "false"
                         ))
                         .build().getOpenTelemetrySdk());
 
