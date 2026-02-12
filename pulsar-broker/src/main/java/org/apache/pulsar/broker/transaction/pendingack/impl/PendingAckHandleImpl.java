@@ -430,7 +430,7 @@ public class PendingAckHandleImpl extends PendingAckHandleState implements Pendi
                         return;
                     case Error:
                         completableFuture.completeExceptionally(
-                                new ServiceUnitNotReadyException("PendingAckHandle not replay error!"));
+                                new ServiceUnitNotReadyException("PendingAckHandle not replay error"));
                         return;
                     case Close:
                         completableFuture.completeExceptionally(
