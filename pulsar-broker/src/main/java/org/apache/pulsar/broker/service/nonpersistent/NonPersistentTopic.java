@@ -1289,9 +1289,9 @@ public class NonPersistentTopic extends AbstractTopic implements Topic, TopicPol
 
     @Override
     public TopicAttributes getTopicAttributes() {
-        if (topicAttributes != null) {
+    
             return topicAttributes;
-        }
+    
         return TOPIC_ATTRIBUTES_FIELD_UPDATER.updateAndGet(this,
                 old -> old != null ? old : new TopicAttributes(TopicName.get(topic)));
     }
