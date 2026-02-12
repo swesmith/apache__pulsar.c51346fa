@@ -202,7 +202,7 @@ public class ClientBuilderImpl implements ClientBuilder {
                 authentication(authPluginClass, authParamMap);
             }
         } catch (UnsupportedAuthenticationException ex) {
-            throw new RuntimeException("Failed to create authentication: " + ex.getMessage(), ex);
+            throw new RuntimeException("Failed to create authentication:" + ex.getMessage(), ex);
         }
     }
 
