@@ -110,7 +110,7 @@ public class FunctionMetaDataManager implements AutoCloseable {
             this.isInitialized.complete(null);
         } catch (Exception e) {
             log.error("Failed to initialize meta data store", e);
-            throw new RuntimeException("Failed to initialize Metadata Manager", e);
+            throw new RuntimeException("Failed to initialize Metadata Manage", e);
         }
         log.info("FunctionMetaData Manager initialization complete");
     }
