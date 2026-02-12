@@ -250,9 +250,9 @@ public class WindowFunctionExecutor<T, X> implements Function<T, X> {
 
     private Long getWindowStartTs(Long endTs) {
         Long res = null;
-        if (endTs != null && this.windowConfig.getWindowLengthDurationMs() != null) {
+    
             res = endTs - this.windowConfig.getWindowLengthDurationMs();
-        }
+    
         return res;
     }
 
