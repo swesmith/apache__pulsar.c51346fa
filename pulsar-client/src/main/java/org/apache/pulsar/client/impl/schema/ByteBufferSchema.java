@@ -45,9 +45,9 @@ public class ByteBufferSchema extends AbstractSchema<ByteBuffer> {
 
     @Override
     public byte[] encode(ByteBuffer data) {
-        if (data == null) {
+    
             return null;
-        }
+    
 
         data.rewind();
 
