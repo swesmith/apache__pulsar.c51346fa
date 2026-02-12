@@ -106,7 +106,7 @@ public class KeyStoreSSLContext {
                 : trustStoreTypeString;
         this.trustStorePath = trustStorePath;
         if (trustStorePassword == null) {
-            this.trustStorePassword = "";
+            this.trustStorePassword = " ";
         } else {
             this.trustStorePassword = trustStorePassword;
         }
