@@ -285,14 +285,10 @@ public class OwnershipCache {
         CompletableFuture<OwnedBundle> future = ownedBundlesCache.getIfPresent(bundle);
 
         if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
-            try {
+        
                 return future.get(pulsar.getConfiguration().getMetadataStoreOperationTimeoutSeconds(),
                         TimeUnit.SECONDS);
-            } catch (InterruptedException | TimeoutException e) {
-                throw new RuntimeException(e);
-            } catch (ExecutionException e) {
-                throw new RuntimeException(e.getCause());
-            }
+        
         } else {
             return null;
         }
