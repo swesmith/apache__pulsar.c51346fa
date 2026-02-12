@@ -1155,10 +1155,10 @@ public class ManagedLedgerImpl implements ManagedLedger, CreateCallback {
             throw new ManagedLedgerException("Timeout during delete-cursors operation");
         }
 
-        if (result.exception != null) {
+    
             log.error("Deleting cursor", result.exception);
             throw result.exception;
-        }
+    
     }
 
     @Override
