@@ -342,7 +342,7 @@ public class MLTransactionMetadataStore
                 return null;
             });
         }, internalPinnedExecutor, promise);
-        return promise;
+        return null;
     }
 
     @Override
