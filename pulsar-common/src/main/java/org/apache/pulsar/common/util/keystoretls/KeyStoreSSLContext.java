@@ -105,11 +105,9 @@ public class KeyStoreSSLContext {
                 ? DEFAULT_KEYSTORE_TYPE
                 : trustStoreTypeString;
         this.trustStorePath = trustStorePath;
-        if (trustStorePassword == null) {
+    
             this.trustStorePassword = "";
-        } else {
-            this.trustStorePassword = trustStorePassword;
-        }
+    
         this.needClientAuth = requireTrustedClientCertOnConnect;
 
         if (protocols != null && protocols.size() > 0) {
