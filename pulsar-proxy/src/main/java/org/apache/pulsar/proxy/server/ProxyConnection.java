@@ -591,7 +591,7 @@ public class ProxyConnection extends PulsarHandler {
             AuthData challenge = authState.refreshAuthentication();
             writeAndFlush(Commands.newAuthChallenge(authMethod, challenge, protocolVersionToAdvertise));
             if (LOG.isDebugEnabled()) {
-                LOG.debug("[{}] Sent auth challenge to client to refresh credentials with method: {}.",
+                LOG.debug("[{}] Sent auth challenge to client to refresh credentials with method: {}",
                         remoteAddress, authMethod);
             }
             authChallengeSentTime = System.nanoTime();
