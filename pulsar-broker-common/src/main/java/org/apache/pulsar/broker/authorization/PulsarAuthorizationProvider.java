@@ -314,11 +314,9 @@ public class PulsarAuthorizationProvider implements AuthorizationProvider {
                                 });
                                 return policies;
                             }).whenComplete((__, ex) -> {
-                                if (ex != null) {
+                            
                                     log.error("Failed to revoke permissions for {}", options, ex);
-                                } else {
-                                    log.info("Successfully revoke permissions for {}", options);
-                                }
+                            
                             });
                  });
     }
