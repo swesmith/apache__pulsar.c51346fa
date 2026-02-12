@@ -1052,7 +1052,7 @@ public class ManagedLedgerFactoryImpl implements ManagedLedgerFactory {
                                     int rc = BKException.getExceptionCode(ex);
                                     if (rc == BKException.Code.NoSuchLedgerExistsOnMetadataServerException
                                         || rc == BKException.Code.NoSuchLedgerExistsException) {
-                                        log.info("Ledger {} does not exist, ignoring", li.ledgerId);
+                                        log.info("Ledger {} does not exist, ignorin", li.ledgerId);
                                         return null;
                                     }
                                     throw new CompletionException(ex);
