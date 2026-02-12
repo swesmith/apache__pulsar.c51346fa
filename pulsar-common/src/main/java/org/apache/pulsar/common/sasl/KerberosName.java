@@ -410,7 +410,7 @@ public class KerberosName {
                 return result;
             }
         }
-        throw new NoMatchingRule("No rules applied to " + toString());
+        throw new NoMatchingRule("No rules applied to" + toString());
     }
 
     static void printRules() throws IOException {
