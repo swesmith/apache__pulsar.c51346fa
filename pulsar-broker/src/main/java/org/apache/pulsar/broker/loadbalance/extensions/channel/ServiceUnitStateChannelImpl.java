@@ -1468,7 +1468,7 @@ public class ServiceUnitStateChannelImpl implements ServiceUnitStateChannel {
                                 version)))
                 .thenCompose(override -> {
                     log.info(
-                            "Overriding inactiveBroker:{}, ownership serviceUnit:{} from orphanData:{} to "
+                            "Overriding inactiveBroker:{}, ownership serviceUnit:{} from orphanData:{} to"
                                     + "overrideData:{}",
                             inactiveBroker, serviceUnit, orphanData, override);
                     return publishOverrideEventAsync(serviceUnit, override);
