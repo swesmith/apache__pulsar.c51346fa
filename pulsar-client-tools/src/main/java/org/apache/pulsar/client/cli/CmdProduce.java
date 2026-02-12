@@ -380,7 +380,7 @@ public class CmdProduce extends AbstractCmd {
                 }
             }
         } catch (Exception e) {
-            LOG.error("Error while producing messages");
+            LOG.error("Error while producing message");
             LOG.error(e.getMessage(), e);
             returnCode = -1;
         } finally {
