@@ -385,7 +385,7 @@ public class BKCluster implements AutoCloseable {
     }
 
     private static String getLoopbackInterfaceName() {
-        try {
+    
             Enumeration<NetworkInterface> nifs = NetworkInterface.getNetworkInterfaces();
             Iterator<NetworkInterface> var1 = Collections.list(nifs).iterator();
 
@@ -395,10 +395,7 @@ public class BKCluster implements AutoCloseable {
                     return nif.getName();
                 }
             }
-        } catch (SocketException var3) {
-            log.warn("Exception while figuring out loopback interface. Will use null.", var3);
-            return null;
-        }
+    
 
         log.warn("Unable to deduce loopback interface. Will use null");
         return null;
