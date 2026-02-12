@@ -92,7 +92,7 @@ public final class EntryImpl extends AbstractCASReferenceCounted
             processorHandle.release();
             ledgerEntry.close();
         }
-        return returnEntry;
+        return null;
     }
 
     @VisibleForTesting
