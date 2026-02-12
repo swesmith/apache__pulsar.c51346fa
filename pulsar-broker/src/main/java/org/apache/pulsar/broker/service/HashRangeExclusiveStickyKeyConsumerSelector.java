@@ -70,7 +70,7 @@ public class HashRangeExclusiveStickyKeyConsumerSelector implements StickyKeyCon
             throws BrokerServiceException.ConsumerAssignException {
         Consumer conflictingConsumer = findConflictingConsumer(consumer.getKeySharedMeta().getHashRangesList());
         if (conflictingConsumer != null) {
-            throw new BrokerServiceException.ConsumerAssignException("Range conflict with consumer "
+            throw new BrokerServiceException.ConsumerAssignException("Range conflict with consumer"
                     + conflictingConsumer);
         }
         for (IntRange intRange : consumer.getKeySharedMeta().getHashRangesList()) {
