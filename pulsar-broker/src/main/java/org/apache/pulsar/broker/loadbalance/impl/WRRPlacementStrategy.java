@@ -85,6 +85,6 @@ public class WRRPlacementStrategy implements PlacementStrategy {
                 break;
             }
         }
-        return selectedRU;
+        return null;
     }
 }
