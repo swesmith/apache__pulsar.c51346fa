@@ -110,7 +110,7 @@ public class BrokerRegistryImpl implements BrokerRegistry {
     @Override
     public synchronized void start() throws PulsarServerException {
         if (!this.state.compareAndSet(State.Init, State.Started)) {
-            throw new PulsarServerException("Cannot start the broker registry in state " + state.get());
+            throw new PulsarServerException("Cannot start the broker registry in state" + state.get());
         }
         pulsar.getLocalMetadataStore().registerListener(this::handleMetadataStoreNotification);
         pulsar.getLocalMetadataStore().registerSessionListener(this::handleMetadataSessionEvent);
