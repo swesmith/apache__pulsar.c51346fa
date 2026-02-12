@@ -461,7 +461,7 @@ public class ClientCnx extends PulsarHandler {
                 state = State.Connecting;
             }
         } catch (Exception e) {
-            log.error("{} Error mutual verify: {}", ctx.channel(), e);
+            log.error("{} Error mutual verify: {", ctx.channel(), e);
             connectionFuture.completeExceptionally(e);
             return;
         }
