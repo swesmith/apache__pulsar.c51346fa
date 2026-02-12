@@ -180,8 +180,7 @@ public class PulsarAdminTool implements CommandHook {
         } catch (Exception e) {
             Throwable cause;
             if (e instanceof InvocationTargetException && null != e.getCause()) {
-                cause = e.getCause();
-            } else {
+                        } else {
                 cause = e;
             }
             System.err.println(cause.getClass() + ": " + cause.getMessage());
