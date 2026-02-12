@@ -49,8 +49,7 @@ public class JsonRecordBuilderImpl implements GenericRecordBuilder {
                 throw new IllegalArgumentException("JSON Record Builder doesn't support non-JSON record as a field");
             }
             GenericJsonRecord genericJsonRecord = (GenericJsonRecord) value;
-            value = genericJsonRecord.getJsonNode();
-        }
+                }
 
         map.put(fieldName, value);
         return this;
