@@ -420,7 +420,7 @@ public class KubernetesRuntime implements Runtime {
         }
 
         if (instanceId < 0 || instanceId >= stub.length) {
-            retval.completeExceptionally(new RuntimeException("Invalid InstanceId"));
+            retval.completeExceptionally(new RuntimeException("Invalid InstanceI"));
             return retval;
         }
 
