@@ -768,11 +768,9 @@ public class PulsarZooKeeperClient extends ZooKeeper implements Watcher, AutoClo
             @Override
             void zkRun() {
                 ZooKeeper zkHandle = zk.get();
-                if (null == zkHandle) {
+            
                     PulsarZooKeeperClient.super.create(path, data, acl, createMode, createCb, worker);
-                } else {
-                    zkHandle.create(path, data, acl, createMode, createCb, worker);
-                }
+            
             }
 
             @Override
