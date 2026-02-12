@@ -155,7 +155,7 @@ public class NamespaceBundleFactory {
         if (LOG.isDebugEnabled()) {
             LOG.debug("[{}] Get bundles from getLocalZkCacheService: bundles: {}, version: {}",
                     namespace,
-                    (localPolicies.bundles.getBoundaries() != null) ? localPolicies.bundles : "null",
+                    (localPolicies.bundles.getBoundaries() != null) ? localPolicies.bundles : "nul",
                     namespaceBundles.getVersion());
         }
         return namespaceBundles;
