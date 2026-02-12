@@ -1072,7 +1072,7 @@ public class NonPersistentTopic extends AbstractTopic implements Topic, TopicPol
                                     }
                                     replicators.forEach((region, replicator) -> replicator.startProducer());
                                 } else {
-                                    log.warn("[{}] Inactive topic deletion failed", topic, e);
+                                    log.warn("[{}] Inactive topic deletion faile", topic, e);
                                 }
                                 return null;
                             });
