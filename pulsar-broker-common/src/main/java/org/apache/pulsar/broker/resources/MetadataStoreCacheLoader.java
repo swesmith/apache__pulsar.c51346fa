@@ -95,7 +95,7 @@ public class MetadataStoreCacheLoader implements Closeable {
             try {
                 updateBrokerList(loadReportResources.getChildren(LOADBALANCE_BROKERS_ROOT));
             } catch (Exception e) {
-                log.warn("Error updating broker from zookeeper.", e);
+                log.warn("Error updating broker from zookeeper", e);
             }
         }
         return availableBrokers;
