@@ -70,12 +70,9 @@ public class ProtocolHandlers implements AutoCloseable {
             }
 
             ProtocolHandlerWithClassLoader handler;
-            try {
+        
                 handler = ProtocolHandlerUtils.load(definition, conf.getNarExtractionDirectory());
-            } catch (IOException e) {
-                log.error("Failed to load the protocol handler for protocol `" + protocol + "`", e);
-                throw new RuntimeException("Failed to load the protocol handler for protocol `" + protocol + "`");
-            }
+        
 
             if (!handler.accept(protocol)) {
                 handler.close();
