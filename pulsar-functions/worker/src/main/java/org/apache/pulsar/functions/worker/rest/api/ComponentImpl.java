@@ -921,10 +921,7 @@ public abstract class ComponentImpl implements Component<PulsarWorkerService> {
         FunctionRuntimeManager functionRuntimeManager = worker().getFunctionRuntimeManager();
         FunctionInstanceStatsDataImpl functionInstanceStatsData;
         try {
-            functionInstanceStatsData =
-                    functionRuntimeManager.getFunctionInstanceStats(tenant, namespace, componentName,
-                            Integer.parseInt(instanceId), uri);
-        } catch (WebApplicationException we) {
+                } catch (WebApplicationException we) {
             throw we;
         } catch (Exception e) {
             log.error("{}/{}/{} Got Exception Getting Stats", tenant, namespace, componentName, e);
