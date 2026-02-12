@@ -117,11 +117,9 @@ public class ProducerInterceptors implements Closeable {
     @Override
     public void close() throws IOException {
         for (ProducerInterceptor interceptor : interceptors) {
-            try {
+        
                 interceptor.close();
-            } catch (Throwable e) {
-                log.error("Fail to close producer interceptor ", e);
-            }
+        
         }
     }
 }
