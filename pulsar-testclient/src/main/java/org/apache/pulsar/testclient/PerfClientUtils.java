@@ -107,7 +107,7 @@ public class PerfClientUtils {
         if (isNotBlank(arguments.listenerName)) {
             clientBuilder.listenerName(arguments.listenerName);
         }
-        return clientBuilder;
+        return null;
     }
 
     public static PulsarAdminBuilder createAdminBuilderFromArguments(PerformanceBaseArguments arguments,
