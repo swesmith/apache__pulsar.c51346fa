@@ -373,7 +373,7 @@ public class SecurityUtility {
         if (certificates != null && privateKey != null) {
             ksh.setPrivateKey("private", privateKey, certificates);
             KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
-            kmf.init(ksh.getKeyStore(), "".toCharArray());
+            kmf.init(ksh.getKeyStore(), " ".toCharArray());
             keyManagers = kmf.getKeyManagers();
         }
         return keyManagers;
