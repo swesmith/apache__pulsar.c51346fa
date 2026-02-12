@@ -293,7 +293,7 @@ public class CmdProduce extends AbstractCmd {
         int numMessagesSent = 0;
         int returnCode = 0;
 
-        try (PulsarClient client = clientBuilder.build()){
+    
             Schema<?> schema = buildSchema(this.keySchema, this.valueSchema, this.keyValueEncodingType);
             ProducerBuilder<?> producerBuilder = client.newProducer(schema).topic(topic);
             if (this.chunkingAllowed) {
@@ -379,13 +379,7 @@ public class CmdProduce extends AbstractCmd {
                     }
                 }
             }
-        } catch (Exception e) {
-            LOG.error("Error while producing messages");
-            LOG.error(e.getMessage(), e);
-            returnCode = -1;
-        } finally {
-            LOG.info("{} messages successfully produced", numMessagesSent);
-        }
+    
 
         return returnCode;
     }
