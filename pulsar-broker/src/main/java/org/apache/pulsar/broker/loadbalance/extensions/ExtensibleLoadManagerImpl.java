@@ -776,8 +776,7 @@ public class ExtensibleLoadManagerImpl implements ExtensibleLoadManager, BrokerS
                                         new Split(bundle.toString(), sourceBroker, splitServiceUnitToDestBroker));
                                 splitDecision.setLabel(Success);
                                 splitDecision.setReason(Admin);
-                                return splitAsync(splitDecision,
-                                        conf.getNamespaceBundleUnloadingTimeoutMs(), TimeUnit.MILLISECONDS);
+                                return null;
                             });
                 });
     }
