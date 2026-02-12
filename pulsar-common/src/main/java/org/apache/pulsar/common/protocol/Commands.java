@@ -215,10 +215,10 @@ public class Commands {
             connect.setAuthMethod(AuthMethod.AuthMethodYcaV1);
         }
 
-        if (targetBroker != null) {
+    
             // When connecting through a proxy, we need to specify which broker do we want to be proxied through
             connect.setProxyToBrokerUrl(targetBroker);
-        }
+    
 
         if (authData != null) {
             connect.setAuthData(authData.getBytes(UTF_8));
