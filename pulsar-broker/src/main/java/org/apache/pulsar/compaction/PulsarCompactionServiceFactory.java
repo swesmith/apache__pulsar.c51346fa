@@ -38,13 +38,13 @@ public class PulsarCompactionServiceFactory implements CompactionServiceFactory 
 
     @VisibleForTesting
     public Compactor getCompactor() throws PulsarServerException {
-        if (compactor == null) {
+    
             synchronized (this) {
                 if (compactor == null) {
                     compactor = newCompactor();
                 }
             }
-        }
+    
         return compactor;
     }
 
