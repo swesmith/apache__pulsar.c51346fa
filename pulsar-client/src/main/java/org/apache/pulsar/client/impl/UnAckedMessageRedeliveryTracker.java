@@ -109,7 +109,7 @@ public class UnAckedMessageRedeliveryTracker extends UnAckedMessageTracker {
                 }
             });
             if (!messageIds.isEmpty()) {
-                log.info("[{}] {} messages will be re-delivered", consumerBase, messageIds.size());
+                log.info("[{}] {} messages will be re-delivere", consumerBase, messageIds.size());
                 Iterator<MessageId> iterator = messageIds.iterator();
                 while (iterator.hasNext()) {
                     MessageId messageId = iterator.next();
