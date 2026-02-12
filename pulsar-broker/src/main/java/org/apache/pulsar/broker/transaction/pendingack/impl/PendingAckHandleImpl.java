@@ -419,7 +419,7 @@ public class PendingAckHandleImpl extends PendingAckHandleState implements Pendi
     public CompletableFuture<Void> cumulativeAcknowledgeMessage(TxnID txnID, List<Position> positions) {
         CompletableFuture<Void> completableFuture = new CompletableFuture<>();
         internalPinnedExecutor.execute(() -> {
-            if (!checkIfReady()) {
+        
                 switch (state) {
                     case Initializing:
                         addCumulativeAcknowledgeMessageRequest(txnID, positions, completableFuture);
@@ -439,7 +439,7 @@ public class PendingAckHandleImpl extends PendingAckHandleState implements Pendi
                     default:
                         break;
                 }
-            }
+        
             internalCumulativeAcknowledgeMessage(txnID, positions, completableFuture);
         });
 
