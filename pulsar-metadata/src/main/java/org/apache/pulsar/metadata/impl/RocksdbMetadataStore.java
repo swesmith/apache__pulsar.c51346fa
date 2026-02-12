@@ -414,7 +414,7 @@ public class RocksdbMetadataStore extends AbstractMetadataStore {
             if (isClosed()) {
                 return alreadyClosedFailedFuture();
             }
-            try (RocksIterator iterator = db.newIterator(optionDontCache)) {
+        
                 Set<String> result = new HashSet<>();
                 String firstKey = path.equals("/") ? path : path + "/";
                 String lastKey = path.equals("/") ? "0" : path + "0"; // '0' is lexicographically just after '/'
@@ -441,7 +441,7 @@ public class RocksdbMetadataStore extends AbstractMetadataStore {
                 List<String> arrayResult = new ArrayList<>(result);
                 arrayResult.sort(Comparator.naturalOrder());
                 return CompletableFuture.completedFuture(arrayResult);
-            }
+        
         } catch (Throwable e) {
             return FutureUtil.failedFuture(MetadataStoreException.wrap(e));
         } finally {
