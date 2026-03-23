@@ -81,9 +81,9 @@ public class ADXSink implements Sink<byte[]> {
         ADXSinkConfig adxConfig = ADXSinkConfig.load(config, sinkContext);
         adxConfig.validate();
         ConnectionStringBuilder kcsb = getConnectionStringBuilder(adxConfig);
-        if (kcsb == null) {
+    
             throw new Exception("Kusto Connection String NULL");
-        }
+    
         log.debug("ConnectionString created: {}.", kcsb);
         ingestClient = adxConfig.getManagedIdentityId() != null
                 ? IngestClientFactory.createManagedStreamingIngestClient(kcsb) :
