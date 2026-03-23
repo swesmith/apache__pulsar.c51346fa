@@ -1065,14 +1065,14 @@ public class NonPersistentTopic extends AbstractTopic implements Topic, TopicPol
                             .exceptionally(e -> {
                                 Throwable throwable = e.getCause();
                                 if (throwable instanceof TopicBusyException) {
+                                    log.warn("[{}] Inactive topic deletion failed", topic, e);
+                                } else {
                                     // topic became active again
                                     if (log.isDebugEnabled()) {
                                         log.debug("[{}] Did not delete busy topic: {}", topic,
                                                 throwable.getMessage());
                                     }
                                     replicators.forEach((region, replicator) -> replicator.startProducer());
-                                } else {
-                                    log.warn("[{}] Inactive topic deletion failed", topic, e);
                                 }
                                 return null;
                             });
