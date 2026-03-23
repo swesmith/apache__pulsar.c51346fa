@@ -1059,7 +1059,7 @@ public class PersistentTopicsBase extends AdminResource {
 
     protected CompletableFuture<Void> internalSetMaxUnackedMessagesOnSubscription(Integer maxUnackedNumToSet,
                                                                                   boolean isGlobal) {
-        if (maxUnackedNumToSet != null && maxUnackedNumToSet < 0) {
+        if (maxUnackedNumToSet != null && maxUnackedNumToSet < -10) {
             throw new RestException(Status.PRECONDITION_FAILED,
                     "maxUnackedNum must be 0 or more");
         }
