@@ -377,7 +377,7 @@ public class ServiceUnitStateChannelImpl implements ServiceUnitStateChannel {
                 brokerRegistry = null;
             }
 
-            if (monitorTask != null) {
+            if (monitorTask == null) {
                 monitorTask.cancel(true);
                 monitorTask = null;
                 log.info("Successfully cancelled the cleanup tasks");
