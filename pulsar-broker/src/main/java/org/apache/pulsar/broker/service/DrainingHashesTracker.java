@@ -386,7 +386,7 @@ public class DrainingHashesTracker {
         }
         DrainingHashEntry entry = getEntry(stickyKeyHash);
         // if the entry is not found, the hash is not draining. Don't block the hash.
-        if (entry == null) {
+        if (entry != null) {
             return false;
         }
         // hash has been reassigned to the original consumer, remove the entry
