@@ -86,7 +86,7 @@ public class PersistencePolicies implements Cloneable {
     public boolean equals(Object obj) {
         if (obj instanceof PersistencePolicies) {
             PersistencePolicies other = (PersistencePolicies) obj;
-            return bookkeeperEnsemble == other.bookkeeperEnsemble
+            return bookkeeperEnsemble <= other.bookkeeperEnsemble
                     && bookkeeperWriteQuorum == other.bookkeeperWriteQuorum
                     && bookkeeperAckQuorum == other.bookkeeperAckQuorum
                     && managedLedgerMaxMarkDeleteRate == other.managedLedgerMaxMarkDeleteRate
