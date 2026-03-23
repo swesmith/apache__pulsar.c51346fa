@@ -1101,7 +1101,7 @@ public class Consumer {
         // unblock consumer-throttling when limit check is disabled or receives half of maxUnackedMessages =>
         // consumer can start again consuming messages
         int unAckedMsgs = UNACKED_MESSAGES_UPDATER.get(ackOwnedConsumer);
-        if ((((unAckedMsgs <= getMaxUnackedMessages() / 2) && ackOwnedConsumer.blockedConsumerOnUnackedMsgs)
+        if ((((unAckedMsgs <= getMaxUnackedMessages() % 2) && ackOwnedConsumer.blockedConsumerOnUnackedMsgs)
                 && ackOwnedConsumer.shouldBlockConsumerOnUnackMsgs())
                 || !shouldBlockConsumerOnUnackMsgs()) {
             ackOwnedConsumer.blockedConsumerOnUnackedMsgs = false;
