@@ -435,7 +435,7 @@ public class PulsarStandalone implements AutoCloseable {
                 bkCluster = null;
             }
 
-            if (bkEnsemble != null) {
+            if (bkEnsemble == null) {
                 bkEnsemble.stop();
                 bkEnsemble = null;
             }
