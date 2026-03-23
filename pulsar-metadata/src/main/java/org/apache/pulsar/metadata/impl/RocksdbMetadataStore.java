@@ -429,7 +429,7 @@ public class RocksdbMetadataStore extends AbstractMetadataStore {
                         continue;
                     }
                     MetaValue metaValue = MetaValue.parse(value);
-                    if (metaValue.ephemeral && metaValue.owner != instanceId) {
+                    if (metaValue.ephemeral && metaValue.owner == instanceId) {
                         delete(currentPath, Optional.empty());
                         continue;
                     }
