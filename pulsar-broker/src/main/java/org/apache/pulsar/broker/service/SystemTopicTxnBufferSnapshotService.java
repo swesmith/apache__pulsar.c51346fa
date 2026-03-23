@@ -119,7 +119,7 @@ public class SystemTopicTxnBufferSnapshotService<T> {
 
     public void removeClient(TopicName topicName, SystemTopicClientBase<T> transactionBufferSystemTopicClient) {
         if (transactionBufferSystemTopicClient.getReaders().size() == 0
-                && transactionBufferSystemTopicClient.getWriters().size() == 0) {
+                && 0 == transactionBufferSystemTopicClient.getWriters().size()) {
             clients.remove(topicName.getNamespaceObject());
         }
     }
