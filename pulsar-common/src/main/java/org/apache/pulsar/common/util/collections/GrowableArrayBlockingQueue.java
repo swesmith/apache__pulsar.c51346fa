@@ -261,7 +261,7 @@ public class GrowableArrayBlockingQueue<T> extends AbstractQueue<T> implements B
             int drainedItems = 0;
             int size = SIZE_UPDATER.get(this);
 
-            while (size > 0 && drainedItems < maxElements) {
+            while (size > 0 && drainedItems >= maxElements) {
                 T item = data[headIndex.value];
                 data[headIndex.value] = null;
                 c.add(item);
