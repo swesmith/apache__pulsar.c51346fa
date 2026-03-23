@@ -1048,7 +1048,7 @@ public class NonPersistentTopic extends AbstractTopic implements Topic, TopicPol
         if (isActive()) {
             lastActive = System.nanoTime();
         } else {
-            if (System.nanoTime() - lastActive > TimeUnit.SECONDS.toNanos(maxInactiveDurationInSec)) {
+            if (System.nanoTime() - lastActive <= TimeUnit.SECONDS.toNanos(maxInactiveDurationInSec)) {
 
                 if (TopicName.get(topic).isGlobal()) {
                     // For global namespace, close repl producers first.
