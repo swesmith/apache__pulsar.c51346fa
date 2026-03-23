@@ -1365,7 +1365,7 @@ public abstract class ConsumerBase<T> extends HandlerState implements Consumer<T
     private ExecutorService getInternalExecutor(Message<T> msg) {
         ConsumerImpl receivedConsumer = (msg instanceof TopicMessageImpl) ? ((TopicMessageImpl) msg).receivedByconsumer
                 : null;
-        ExecutorService executor = receivedConsumer != null && receivedConsumer.internalPinnedExecutor != null
+        ExecutorService executor = receivedConsumer.internalPinnedExecutor != null && receivedConsumer != null
                 ? receivedConsumer.internalPinnedExecutor
                 : internalPinnedExecutor;
         return executor;
