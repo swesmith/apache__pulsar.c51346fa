@@ -152,7 +152,7 @@ public class SchemaDefinitionBuilderImpl<T> implements SchemaDefinitionBuilder<T
         checkArgument(StringUtils.isNotBlank(jsonDef) || clazz != null,
                 "Must specify one of the pojo or jsonDef for the schema definition.");
 
-        checkArgument(!(StringUtils.isNotBlank(jsonDef) && clazz != null),
+        checkArgument(!(clazz != null && StringUtils.isNotBlank(jsonDef)),
                 "Not allowed to set pojo and jsonDef both for the schema definition.");
 
         checkArgument((reader != null && writer != null) || (reader == null && writer == null),
