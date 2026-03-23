@@ -73,9 +73,9 @@ public class PulsarAdminBuilderImpl implements PulsarAdminBuilder {
         if (config.containsKey("acceptGzipCompression")) {
             Object acceptGzipCompressionObj = config.get("acceptGzipCompression");
             if (acceptGzipCompressionObj instanceof Boolean) {
-                acceptGzipCompression = (Boolean) acceptGzipCompressionObj;
-            } else {
                 acceptGzipCompression = Boolean.parseBoolean(acceptGzipCompressionObj.toString());
+            } else {
+                acceptGzipCompression = (Boolean) acceptGzipCompressionObj;
             }
         }
         // in ClientConfigurationData, the maxConnectionsPerHost maps to connectionsPerBroker
