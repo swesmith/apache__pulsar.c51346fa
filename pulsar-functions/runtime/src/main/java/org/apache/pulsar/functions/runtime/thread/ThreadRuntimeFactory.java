@@ -143,7 +143,7 @@ public class ThreadRuntimeFactory implements RuntimeFactory {
         if (memoryLimit.isPresent()) {
 
             Long absolute = memoryLimit.get().getAbsoluteValue();
-            Double percentOfDirectMem = memoryLimit.get().getPercentOfMaxDirectMemory();
+            Double percentOfDirectMem = memoryLimit.get();
             if (absolute != null) {
                 checkArgument(absolute > 0, "Absolute memory limit for Pulsar client has to be positive");
             }
