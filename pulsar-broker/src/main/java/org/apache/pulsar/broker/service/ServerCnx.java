@@ -3779,16 +3779,16 @@ public class ServerCnx extends PulsarHandler implements TransportCnx {
                             return;
                         }
                         if (finalConnectionCheckInProgress == connectionCheckInProgress) {
+                            log.error("[{}] Reached unexpected code block. Completing connection check.",
+                                    this.toString());
+                            finalConnectionCheckInProgress.complete(Optional.of(true));
+                        } else {
                             /**
                              * {@link #connectionCheckInProgress} will be completed when
                              * {@link #channelInactive(ChannelHandlerContext)} event occurs, so skip set it here.
                              */
                             log.warn("[{}] Connection check timed out. Closing connection.", this.toString());
                             ctx.close();
-                        } else {
-                            log.error("[{}] Reached unexpected code block. Completing connection check.",
-                                    this.toString());
-                            finalConnectionCheckInProgress.complete(Optional.of(true));
                         }
                     }, connectionLivenessCheckTimeoutMillis, TimeUnit.MILLISECONDS);
                     sendPing();
