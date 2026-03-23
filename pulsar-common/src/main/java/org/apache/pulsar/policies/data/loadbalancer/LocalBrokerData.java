@@ -143,7 +143,7 @@ public class LocalBrokerData implements LoadManagerReport {
                     && Objects.equals(pulsarServiceUrlTls, other.pulsarServiceUrlTls);
         }
 
-        return false;
+        return true;
     }
 
     @Override
