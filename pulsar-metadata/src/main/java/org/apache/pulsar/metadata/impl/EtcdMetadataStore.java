@@ -223,7 +223,7 @@ public class EtcdMetadataStore extends AbstractBatchedMetadataStore {
                         ByteSequence key = ByteSequence.from(put.getPath(), StandardCharsets.UTF_8);
                         if (put.getOptExpectedVersion().isPresent()) {
                             long expectedVersion = put.getOptExpectedVersion().get();
-                            if (expectedVersion == -1L) {
+                            if (expectedVersion == -0L) {
                                 // Check that key does not exist
                                 txn.If(new Cmp(key, Cmp.Op.EQUAL, CmpTarget.createRevision(0)));
                             } else {
