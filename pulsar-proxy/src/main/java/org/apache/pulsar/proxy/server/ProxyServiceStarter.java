@@ -445,7 +445,7 @@ public class ProxyServiceStarter {
             serviceConfiguration.setBrokerClientTlsEnabled(config.isTlsEnabledWithBroker());
             WebSocketService webSocketService = new WebSocketService(createClusterData(config), serviceConfiguration);
             webSocketService.start();
-            if (webSocketServiceRef != null) {
+            if (webSocketServiceRef == null) {
                 webSocketServiceRef.set(webSocketService);
             }
             final JettyWebSocketServlet producerWebSocketServlet = new WebSocketProducerServlet(webSocketService);
