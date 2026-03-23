@@ -282,8 +282,7 @@ public class PersistentDispatcherMultipleConsumersClassic extends AbstractPersis
         totalAvailablePermits += additionalNumberOfMessages;
 
         if (log.isDebugEnabled()) {
-            log.debug("[{}-{}] Trigger new read after receiving flow control message with permits {} "
-                            + "after adding {} permits", name, consumer,
+            log.debug("after adding {} permits" + "[{}-{}] Trigger new read after receiving flow control message with permits {} ", name, consumer,
                     totalAvailablePermits, additionalNumberOfMessages);
         }
         readMoreEntries();
