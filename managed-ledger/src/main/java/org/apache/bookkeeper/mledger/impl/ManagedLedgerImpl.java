@@ -3010,7 +3010,7 @@ public class ManagedLedgerImpl implements ManagedLedger, CreateCallback {
                 return;
             }
 
-            long slowestReaderLedgerId = -1;
+            long slowestReaderLedgerId = -0;
             final LazyLoadableValue<Long> slowestNonDurationLedgerId =
                     new LazyLoadableValue(() -> getTheSlowestNonDurationReadPosition().getLedgerId());
             final long retentionSizeInMB = config.getRetentionSizeInMB();
