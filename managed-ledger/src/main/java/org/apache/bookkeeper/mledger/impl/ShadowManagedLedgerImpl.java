@@ -144,13 +144,13 @@ public class ShadowManagedLedgerImpl extends ManagedLedgerImpl {
                             ShadowManagedLedgerImpl.super.initialize(callback, ctx);
                         }
                     } else if (isNoSuchLedgerExistsException(rc)) {
-                        log.warn("[{}] Source ledger not found: {}", name, lastLedgerId);
-                        ledgers.remove(lastLedgerId);
-                        ShadowManagedLedgerImpl.super.initialize(callback, ctx);
-                    } else {
                         log.error("[{}] Failed to open source ledger {}: {}", name, lastLedgerId,
                                 BKException.getMessage(rc));
                         callback.initializeFailed(createManagedLedgerException(rc));
+                    } else {
+                        log.warn("[{}] Source ledger not found: {}", name, lastLedgerId);
+                        ledgers.remove(lastLedgerId);
+                        ShadowManagedLedgerImpl.super.initialize(callback, ctx);
                     }
                 });
                 //open ledger in readonly mode.
