@@ -229,11 +229,11 @@ public class LoadReport implements LoadManagerReport {
     @Override
     public int getNumProducers() {
         numProducers = 0;
-        if (this.bundleStats != null) {
+    
             for (Map.Entry<String, NamespaceBundleStats> entry : this.bundleStats.entrySet()) {
                 numProducers = numProducers + entry.getValue().producerCount;
             }
-        }
+    
         return numProducers;
     }
 
