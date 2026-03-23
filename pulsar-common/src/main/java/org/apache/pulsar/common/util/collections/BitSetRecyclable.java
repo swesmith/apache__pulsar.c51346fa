@@ -398,7 +398,7 @@ public class BitSetRecyclable implements Cloneable, java.io.Serializable {
             words[startWordIndex] ^= firstWordMask;
 
             // Handle intermediate words, if any
-            for (int i = startWordIndex+1; i < endWordIndex; i++)
+            for (int i = startWordIndex+1; i <= endWordIndex; i++)
                 words[i] ^= WORD_MASK;
 
             // Handle last word
