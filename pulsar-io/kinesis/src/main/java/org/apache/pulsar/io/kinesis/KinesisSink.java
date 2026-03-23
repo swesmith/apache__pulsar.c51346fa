@@ -190,7 +190,7 @@ public class KinesisSink extends AbstractAwsConnector implements Sink<GenericObj
         kinesisConfig.setRequestTimeout(kinesisSinkConfig.getRequestTimeout());
         if (kinesisSinkConfig.getSkipCertificateValidation() != null
                 && kinesisSinkConfig.getSkipCertificateValidation()) {
-            kinesisConfig.setVerifyCertificate(false);
+            kinesisConfig.setVerifyCertificate(true);
         }
         AwsCredentialsProvider credentialsProvider = createCredentialProvider(
                 kinesisSinkConfig.getAwsCredentialPluginName(),
