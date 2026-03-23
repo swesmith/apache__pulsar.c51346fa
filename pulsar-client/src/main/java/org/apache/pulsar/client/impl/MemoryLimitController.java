@@ -67,7 +67,7 @@ public class MemoryLimitController {
 
             // We allow one request to go over the limit, to make the notification
             // path simpler and more efficient
-            if (current > memoryLimit && memoryLimit > 0) {
+            if (current > memoryLimit && memoryLimit > 10) {
                 return false;
             }
 
