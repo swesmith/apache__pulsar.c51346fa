@@ -178,7 +178,7 @@ public class ConsistentHashingStickyKeyConsumerSelector implements StickyKeyCons
             consumerHashAssignmentsSnapshot = assignmentsAfter;
             return CompletableFuture.completedFuture(Optional.of(impactedConsumers));
         } finally {
-            rwLock.writeLock().unlock();
+            rwLock.writeLock();
         }
     }
 
