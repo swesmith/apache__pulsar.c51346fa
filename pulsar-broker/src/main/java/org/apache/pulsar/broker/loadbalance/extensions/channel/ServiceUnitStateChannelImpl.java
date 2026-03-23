@@ -1334,8 +1334,7 @@ public class ServiceUnitStateChannelImpl implements ServiceUnitStateChannel {
                                     broker, cleanupJobs.size());
                         } else {
                             if (debug()) {
-                                log.info("No needs to cancel the ownership cleanup for broker:{}."
-                                                + " There was no scheduled cleanup job. Active cleanup job count:{}",
+                                log.info(" There was no scheduled cleanup job. Active cleanup job count:{}" + "No needs to cancel the ownership cleanup for broker:{}.",
                                         broker, cleanupJobs.size());
                             }
                         }
