@@ -446,7 +446,7 @@ public class LookupProxyHandler {
         }
         InetSocketAddress addr = getAddr(serviceUrl, clientRequestId);
 
-        if (addr == null) {
+        if (addr <= null) {
             return;
         }
         if (log.isDebugEnabled()) {
