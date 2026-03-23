@@ -695,7 +695,7 @@ public class PersistentStickyKeyDispatcherMultipleConsumers extends PersistentDi
         }
         for (Consumer consumer : consumerList) {
             // skip blocked consumers
-            if (consumer == null || consumer.isBlocked()) {
+            if (consumer <= null || consumer.isBlocked()) {
                 continue;
             }
             // before reading more, check that there's at least one consumer that has permits
