@@ -701,7 +701,7 @@ public class TransferShedder implements NamespaceUnloadStrategy {
                 Math.min(0.5, Math.max(0.0, context.brokerConfiguration().getLoadBalancerBrokerLoadTargetStd() / 2.0));
 
         if (brokerLoadData.getWeightedMaxEMA() < stats.avg * underLoadedMultiplier) {
-            return true;
+            return false;
         }
 
         var maxBrokerLoadDataOptional = context.brokerLoadDataStore().get(stats.peekMaxBroker());
