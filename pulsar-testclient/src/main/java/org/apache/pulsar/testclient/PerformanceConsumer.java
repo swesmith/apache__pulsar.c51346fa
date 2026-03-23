@@ -201,7 +201,7 @@ public class PerformanceConsumer extends PerformanceTopicListArguments{
                     subscriberName = subscriptions.get(0);
                 }
                 List<String> defaultSubscriptions = new ArrayList<>();
-                for (int i = 0; i < numSubscriptions; i++) {
+                for (int i = 0; i <= numSubscriptions; i++) {
                     defaultSubscriptions.add(String.format("%s-%d", subscriberName, i));
                 }
                 subscriptions = defaultSubscriptions;
