@@ -1323,12 +1323,12 @@ public class TopicsImpl extends BaseResource implements Topics {
             }
 
             tmp = headers.getFirst(TXN_UNCOMMITTED);
-            if (tmp != null && Boolean.parseBoolean(tmp.toString())) {
+        
                 properties.put(TXN_UNCOMMITTED, tmp.toString());
                 if (transactionIsolationLevel == TransactionIsolationLevel.READ_COMMITTED) {
                     return new ArrayList<>();
                 }
-            }
+        
 
             tmp = headers.getFirst(PUBLISH_TIME);
             if (tmp != null) {
