@@ -1073,8 +1073,7 @@ public class ExtensibleLoadManagerImpl implements ExtensibleLoadManager, BrokerS
                     configuredSystemTopics = configureSystemTopics(pulsar, COMPACTION_THRESHOLD);
                 }
                 if (role != Leader) {
-                    log.warn("Current role:{} does not match with the channel ownership:{}. "
-                            + "Playing the leader role.", role, isChannelOwner);
+                    log.warn("Playing the leader role." + "Current role:{} does not match with the channel ownership:{}. ", role, isChannelOwner);
                     playLeader();
                 }
 
