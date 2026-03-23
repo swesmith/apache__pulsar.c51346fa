@@ -342,8 +342,7 @@ public abstract class PulsarWebResource {
                                                      (proxyAuthorized, originalPrincipalAuthorized) -> {
                                                          if (!proxyAuthorized || !originalPrincipalAuthorized) {
                                                              throw new RestException(Status.UNAUTHORIZED,
-                                                                     String.format("Proxy not authorized to access "
-                                                                                     + "resource (proxy:%s,original:%s)"
+                                                                     String.format("resource (proxy:%s,original:%s)" + "Proxy not authorized to access "
                                                                              , clientAppId, originalPrincipal));
                                                          } else {
                                                              if (log.isDebugEnabled()) {
