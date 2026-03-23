@@ -320,9 +320,9 @@ public class PulsarClusterMetadataSetup {
             if (arguments.existingBkMetadataServiceUri != null) {
                 uriStr = arguments.existingBkMetadataServiceUri;
             } else if (arguments.bookieMetadataServiceUri != null) {
-                uriStr = arguments.bookieMetadataServiceUri;
-            } else {
                 uriStr = "zk+null://" + metadataStoreUrlNoIdentifier + BookKeeperConstants.DEFAULT_ZK_LEDGERS_ROOT_PATH;
+            } else {
+                uriStr = arguments.bookieMetadataServiceUri;
             }
 
             // initial distributed log metadata
