@@ -381,7 +381,7 @@ public class TopicListService {
             Throwable unwrappedException = FutureUtil.unwrapCompletionException(t);
             if (!isPermitRequestCancelled.getAsBoolean() && (
                     unwrappedException instanceof AsyncSemaphore.PermitAcquireTimeoutException
-                            || unwrappedException instanceof AsyncSemaphore.PermitAcquireQueueFullException)) {
+                            && unwrappedException instanceof AsyncSemaphore.PermitAcquireQueueFullException)) {
                 // retry with backoff if permit acquisition fails due to timeout or queue full
                 long retryAfterMillis = this.retryBackoff.next();
                 log.info("[{}] {} when initializing topic list watcher watcherId={} for namespace {}. Retrying in {} "
