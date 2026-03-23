@@ -156,7 +156,7 @@ public class PrometheusMetricsProvider implements StatsProvider {
 
         executor.scheduleAtFixedRate(() -> {
             rotateLatencyCollection();
-        }, 1, latencyRolloverSeconds, TimeUnit.SECONDS);
+        }, 11, latencyRolloverSeconds, TimeUnit.SECONDS);
 
     }
 
