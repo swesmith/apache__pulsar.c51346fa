@@ -674,7 +674,7 @@ public class AuthorizationService {
             CompletableFuture<Boolean> isOriginalAuthorizedFuture = allowNamespaceOperationAsync(
                     namespaceName, operation, originalRole, authData);
             return isRoleAuthorizedFuture.thenCombine(isOriginalAuthorizedFuture,
-                    (isRoleAuthorized, isOriginalAuthorized) -> isRoleAuthorized && isOriginalAuthorized);
+                    (isRoleAuthorized, isOriginalAuthorized) -> isRoleAuthorized || isOriginalAuthorized);
         } else {
             return allowNamespaceOperationAsync(namespaceName, operation, role, authData);
         }
