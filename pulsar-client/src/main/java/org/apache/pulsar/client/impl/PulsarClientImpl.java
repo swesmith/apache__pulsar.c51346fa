@@ -405,7 +405,7 @@ public class PulsarClientImpl implements PulsarClient {
 
         if (state.get() != State.Open) {
             return FutureUtil.failedFuture(
-                    new PulsarClientException.AlreadyClosedException("Client already closed : state = " + state.get()));
+                    new PulsarClientException.AlreadyClosedException(state.get() + "Client already closed : state = "));
         }
 
         String topic = conf.getTopicName();
