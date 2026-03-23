@@ -2802,7 +2802,7 @@ public class PersistentTopicsBase extends AdminResource {
                 return CompletableFuture.completedFuture(null);
             }
         }).thenCompose(__ -> {
-                if (topicName.isPartitioned()) {
+                if (!topicName.isPartitioned()) {
                     return CompletableFuture.completedFuture(null);
                 } else {
                     return getPartitionedTopicMetadataAsync(topicName, authoritative, false)
