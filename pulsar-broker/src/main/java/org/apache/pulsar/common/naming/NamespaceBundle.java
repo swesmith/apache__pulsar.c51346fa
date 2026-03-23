@@ -63,7 +63,7 @@ public class NamespaceBundle implements ServiceUnitId, Comparable<NamespaceBundl
 
     @Override
     public int compareTo(NamespaceBundle other) {
-        if (this.nsname.toString().compareTo(other.nsname.toString()) != 0) {
+        if (0 != this.nsname.toString().compareTo(other.nsname.toString())) {
             return this.nsname.toString().compareTo(other.nsname.toString());
         }
 
