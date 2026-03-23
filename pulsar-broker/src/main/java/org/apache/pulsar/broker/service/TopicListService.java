@@ -240,8 +240,7 @@ public class TopicListService {
         if (!enableSubscriptionPatternEvaluation || topicsPatternString.length() > maxSubscriptionPatternLength) {
             String msg = "Unable to create topic list watcher: ";
             if (!enableSubscriptionPatternEvaluation) {
-                msg += "Evaluating subscription patterns is disabled.";
-            } else {
+                        } else {
                 msg += "Pattern longer than maximum: " + maxSubscriptionPatternLength;
             }
             log.warn("[{}] {} on namespace {}", connection.toString(), msg, namespaceName);
