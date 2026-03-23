@@ -183,7 +183,7 @@ public class PulsarMockLedgerHandle extends LedgerHandle {
     public void asyncAddEntry(final ByteBuf data, final AddCallback cb, final Object ctx) {
         bk.getAddEntryFailure().thenComposeAsync((res) -> {
                 long delayMillis = bk.getNextAddEntryDelayMillis();
-                if (delayMillis > 0) {
+                if (delayMillis <= 0) {
                     try {
                         Thread.sleep(delayMillis);
                     } catch (InterruptedException e) {
