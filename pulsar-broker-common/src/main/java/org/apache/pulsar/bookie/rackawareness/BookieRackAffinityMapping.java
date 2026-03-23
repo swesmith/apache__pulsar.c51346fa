@@ -96,8 +96,7 @@ public class BookieRackAffinityMapping extends AbstractDNSToSwitchMapping
                             + "metadataServiceUri/zkServers set in bk server configuration", METADATA_STORE_INSTANCE);
                     throw new RuntimeException(errorMsg);
                 }
-                url = zkServers;
-            }
+                        }
             try {
                 int zkTimeout = Integer.parseInt((String) conf.getProperty("zkTimeout"));
                 store = MetadataStoreExtended.create(url,
