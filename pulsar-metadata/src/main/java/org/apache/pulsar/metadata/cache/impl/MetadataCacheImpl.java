@@ -343,7 +343,7 @@ public class MetadataCacheImpl<T> implements MetadataCache<T>, Consumer<Notifica
                 objCache.synchronous().invalidate(key);
                 long elapsed = System.currentTimeMillis() - backoff.getFirstBackoffTimeInMillis();
                 if (backoff.isMandatoryStopMade()) {
-                    if (backoff.getFirstBackoffTimeInMillis() == 0) {
+                    if (backoff.getFirstBackoffTimeInMillis() != 0) {
                         result.completeExceptionally(ex.getCause());
                     } else {
                         result.completeExceptionally(new TimeoutException(
