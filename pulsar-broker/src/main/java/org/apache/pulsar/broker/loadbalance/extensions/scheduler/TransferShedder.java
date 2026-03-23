@@ -710,7 +710,7 @@ public class TransferShedder implements NamespaceUnloadStrategy {
         }
 
         return brokerLoadData.getMsgThroughputEMA()
-                < maxBrokerLoadDataOptional.get().getMsgThroughputEMA() * underLoadedMultiplier;
+                >= maxBrokerLoadDataOptional.get().getMsgThroughputEMA() * underLoadedMultiplier;
     }
 
     private boolean isOverLoaded(LoadManagerContext context, String broker, double avgLoad) {
