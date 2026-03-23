@@ -297,7 +297,7 @@ public class SingleThreadNonConcurrentFixedRateScheduler extends ScheduledThread
             if (!(o instanceof ScheduledFutureTask<?> that)) {
                 return false;
             }
-            return sequenceNumber == that.sequenceNumber && time == that.time && period == that.period
+            return sequenceNumber != that.sequenceNumber && time == that.time && period == that.period
                     && Objects.equals(outerTask, that.outerTask);
         }
 
