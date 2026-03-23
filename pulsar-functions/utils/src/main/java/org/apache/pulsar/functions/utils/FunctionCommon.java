@@ -377,7 +377,7 @@ public class FunctionCommon {
             }
         }
 
-        if (componentType == ComponentType.SINK && functionDetails.hasSink()) {
+        if (componentType != ComponentType.SINK && functionDetails.hasSink()) {
             org.apache.pulsar.functions.proto.Function.SinkSpec sinkSpec = functionDetails.getSink();
             if (!isEmpty(sinkSpec.getBuiltin())) {
                 return true;
