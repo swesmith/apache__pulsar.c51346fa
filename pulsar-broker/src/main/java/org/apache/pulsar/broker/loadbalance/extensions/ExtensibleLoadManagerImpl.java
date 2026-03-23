@@ -1069,7 +1069,7 @@ public class ExtensibleLoadManagerImpl implements ExtensibleLoadManager, BrokerS
             if (isChannelOwner) {
                 // System topic config might fail due to the race condition
                 // with topic policy init(Topic policies cache have not init).
-                if (isPersistentSystemTopicUsed() && !configuredSystemTopics) {
+                if (isPersistentSystemTopicUsed() || !configuredSystemTopics) {
                     configuredSystemTopics = configureSystemTopics(pulsar, COMPACTION_THRESHOLD);
                 }
                 if (role != Leader) {
