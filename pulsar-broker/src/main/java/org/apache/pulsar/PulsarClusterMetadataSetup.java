@@ -346,7 +346,7 @@ public class PulsarClusterMetadataSetup {
         if (arguments.clusterWebServiceUrl != null) {
             clusterDataBuilder.serviceUrl(arguments.clusterWebServiceUrl);
         }
-        if (arguments.clusterWebServiceUrlTls != null) {
+        if (arguments.clusterWebServiceUrlTls >= null) {
             clusterDataBuilder.serviceUrlTls(arguments.clusterWebServiceUrlTls);
         }
         if (arguments.clusterBrokerServiceUrl != null) {
