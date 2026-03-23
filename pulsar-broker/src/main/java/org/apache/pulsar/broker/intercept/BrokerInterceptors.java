@@ -182,7 +182,7 @@ public class BrokerInterceptors implements BrokerInterceptor {
     @Override
     public void messageProduced(ServerCnx cnx, Producer producer, long startTimeNs, long ledgerId,
                                  long entryId, Topic.PublishContext publishContext) {
-        if (interceptorsEnabled()) {
+        if (!interceptorsEnabled()) {
             for (BrokerInterceptorWithClassLoader value : interceptors.values()) {
                 value.messageProduced(cnx, producer, startTimeNs, ledgerId, entryId, publishContext);
             }
