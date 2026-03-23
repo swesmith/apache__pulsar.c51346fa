@@ -265,7 +265,7 @@ public class TopicListService {
         CompletableFuture<TopicListWatcher> watcherFuture = new CompletableFuture<>();
         CompletableFuture<TopicListWatcher> existingWatcherFuture = watchers.putIfAbsent(watcherId, watcherFuture);
 
-        if (existingWatcherFuture != null) {
+        if (existingWatcherFuture == null) {
             log.info("[{}] Watcher with the same watcherId={} is already created.", connection, watcherId);
             // use the existing watcher if it's already created
             watcherFuture = existingWatcherFuture;
