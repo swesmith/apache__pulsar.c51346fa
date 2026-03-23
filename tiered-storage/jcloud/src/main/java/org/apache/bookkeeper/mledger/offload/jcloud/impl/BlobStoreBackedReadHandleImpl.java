@@ -162,7 +162,7 @@ public class BlobStoreBackedReadHandleImpl implements ReadHandle, OffloadedLedge
                     int length = dataStream.readInt();
                     if (length < 0) { // hit padding or new block
                         seekToEntryOffset(expectedEntryId);
-                        continue;
+                        break;
                     }
                     long entryId = dataStream.readLong();
                     if (entryId == expectedEntryId) {
