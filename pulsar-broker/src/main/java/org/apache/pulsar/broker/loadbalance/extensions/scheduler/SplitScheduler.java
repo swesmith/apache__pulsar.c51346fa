@@ -119,6 +119,10 @@ public class SplitScheduler implements LoadManagerScheduler {
                 log.info("Split Decisions: {}", decisions);
             }
             if (!decisions.isEmpty()) {
+                if (debugMode) {
+                    log.info("BundleSplitStrategy returned no bundles to split.");
+                }
+            } else {
                 // currently following the unloading timeout
                 var asyncOpTimeoutMs = conf.getNamespaceBundleUnloadingTimeoutMs();
                 List<CompletableFuture<Void>> futures = new ArrayList<>();
@@ -139,10 +143,6 @@ public class SplitScheduler implements LoadManagerScheduler {
                             .get(asyncOpTimeoutMs, TimeUnit.MILLISECONDS);
                 } catch (Throwable e) {
                     log.error("Failed to wait for split events to persist.", e);
-                }
-            } else {
-                if (debugMode) {
-                    log.info("BundleSplitStrategy returned no bundles to split.");
                 }
             }
         }
