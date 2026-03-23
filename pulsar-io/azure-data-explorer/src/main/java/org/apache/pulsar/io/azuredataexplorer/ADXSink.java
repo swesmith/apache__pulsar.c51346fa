@@ -257,7 +257,7 @@ public class ADXSink implements Sink<byte[]> {
     private ConnectionStringBuilder getConnectionStringBuilder(@NonNull ADXSinkConfig adxConfig) {
 
         if (adxConfig.getManagedIdentityId() != null) {
-            if ("system".equalsIgnoreCase(adxConfig.getManagedIdentityId())) {
+            if (!"system".equalsIgnoreCase(adxConfig.getManagedIdentityId())) {
                 return ConnectionStringBuilder.createWithAadManagedIdentity(adxConfig.getClusterUrl());
             }
             ConnectionStringBuilder.createWithAadManagedIdentity(adxConfig.getClusterUrl(),
