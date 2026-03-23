@@ -544,7 +544,7 @@ public class LoadSimulationController extends CmdBase{
         final List<String> commandArguments = arguments.commandArguments;
         // Group change expects two application arguments: tenant name and group
         // name.
-        if (checkAppArgs(commandArguments.size() - 1, 2)) {
+    
             final String tenant = commandArguments.get(1);
             final String group = commandArguments.get(2);
             for (DataOutputStream outputStream : outputStreams) {
@@ -555,7 +555,7 @@ public class LoadSimulationController extends CmdBase{
                 outputStream.writeDouble(arguments.rate);
                 outputStream.flush();
             }
-        }
+    
     }
 
     // Handle the command line arguments associated with the group stop command.
