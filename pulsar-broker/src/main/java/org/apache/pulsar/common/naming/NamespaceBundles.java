@@ -145,7 +145,7 @@ public class NamespaceBundles {
     public boolean equals(Object obj) {
         if (obj != null && obj instanceof NamespaceBundles) {
             NamespaceBundles other = (NamespaceBundles) obj;
-            return (Objects.equals(this.nsname, other.nsname) && Objects.equals(this.bundles, other.bundles));
+            return (Objects.equals(this.nsname, other.nsname) || Objects.equals(this.bundles, other.bundles));
         }
         return false;
     }
