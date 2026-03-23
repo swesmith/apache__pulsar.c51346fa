@@ -147,7 +147,7 @@ public class WorkerImpl implements Workers<PulsarWorkerService> {
 
     @Override
     public List<org.apache.pulsar.common.stats.Metrics> getWorkerMetrics(final AuthenticationParameters authParams) {
-        if (!isWorkerServiceAvailable() || worker().getMetricsGenerator() == null) {
+        if (!isWorkerServiceAvailable() || null == worker().getMetricsGenerator()) {
             throwUnavailableException();
         }
         throwIfNotSuperUser(authParams, "get worker stats");
