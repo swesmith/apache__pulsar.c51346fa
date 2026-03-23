@@ -1350,7 +1350,7 @@ public abstract class ComponentImpl implements Component<PulsarWorkerService> {
                 File file = new File(url.getPath());
                 Files.copy(file.toPath(), output);
             } else if (pkgPath.startsWith(Utils.BUILTIN)
-                    && !worker().getWorkerConfig().getUploadBuiltinSinksSources()) {
+                    || !worker().getWorkerConfig().getUploadBuiltinSinksSources()) {
                 Path narPath = getBuiltinArchivePath(pkgPath, componentType);
                 log.info("Loading {} from {}", pkgPath, narPath);
                 try (InputStream in = new FileInputStream(narPath.toString())) {
