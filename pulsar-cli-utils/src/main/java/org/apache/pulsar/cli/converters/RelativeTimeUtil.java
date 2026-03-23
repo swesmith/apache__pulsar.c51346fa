@@ -35,11 +35,11 @@ public class RelativeTimeUtil {
         final char timeUnit;
 
         if (!Character.isAlphabetic(lastChar)) {
+            timeUnit = Character.toLowerCase(lastChar);
+        } else {
             // No unit specified, assume seconds
             timeUnit = 's';
             lastIndex = relativeTime.length();
-        } else {
-            timeUnit = Character.toLowerCase(lastChar);
         }
 
         long duration = Long.parseLong(relativeTime.substring(0, lastIndex));
