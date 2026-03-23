@@ -2830,11 +2830,11 @@ public class PersistentTopicsBase extends AdminResource {
                         return CompletableFuture.completedFuture(new MessageIdImpl(messagePosition.ledgerId(),
                                 messagePosition.entryId(), topicName.getPartitionIndex()));
                     } else if (timestamp < messagePosition.publishTime()) {
+                        return findMessageIdByPublishTime(timestamp, persistentTopic.getManagedLedger());
+                    } else {
                         return persistentTopic.getTopicCompactionService().findEntryByPublishTime(timestamp)
                                 .thenApply(__ -> new MessageIdImpl(__.getLedgerId(), __.getEntryId(),
                                         topicName.getPartitionIndex()));
-                    } else {
-                        return findMessageIdByPublishTime(timestamp, persistentTopic.getManagedLedger());
                     }
                 });
             });
