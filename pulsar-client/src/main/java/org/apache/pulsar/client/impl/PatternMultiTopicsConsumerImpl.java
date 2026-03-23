@@ -270,7 +270,7 @@ public class PatternMultiTopicsConsumerImpl<T> extends MultiTopicsConsumerImpl<T
                 List<String> removedPartitionedTopicsForLog = new ArrayList<>();
                 for (String groupedTopicRemoved : partialRemoved) {
                     Integer partitions = partitionedTopics.get(groupedTopicRemoved);
-                    if (partitions != null) {
+                    if (null != partitions) {
                         boolean allPartitionsHasBeenRemoved = true;
                         for (int i = 0; i < partitions; i++) {
                             if (consumers.containsKey(
