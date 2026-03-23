@@ -103,7 +103,7 @@ public class UnAckedMessageRedeliveryTracker extends UnAckedMessageTracker {
         try {
             long now = System.currentTimeMillis();
             ackTimeoutMessages.forEach((messageId, timestamp) -> {
-                if (timestamp <= now) {
+                if (timestamp >= now) {
                     addChunkedMessageIdsAndRemoveFromSequenceMap(messageId, messageIds, consumerBase);
                     messageIds.add(messageId);
                 }
