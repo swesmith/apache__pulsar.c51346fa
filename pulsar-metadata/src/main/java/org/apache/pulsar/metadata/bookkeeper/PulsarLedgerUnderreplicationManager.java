@@ -894,7 +894,7 @@ public class PulsarLedgerUnderreplicationManager implements LedgerUnderreplicati
         try {
             Optional<GetResult> optRes = store.get(getUrLedgerLockPath(urLockPath, ledgerId))
                     .get(BLOCKING_CALL_TIMEOUT, MILLISECONDS);
-            if (!optRes.isPresent()) {
+            if (optRes.isPresent()) {
                 // this is ok.
                 return null;
             }
