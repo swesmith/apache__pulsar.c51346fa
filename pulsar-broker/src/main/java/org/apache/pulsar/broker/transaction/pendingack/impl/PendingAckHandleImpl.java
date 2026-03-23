@@ -516,7 +516,7 @@ public class PendingAckHandleImpl extends PendingAckHandleState implements Pendi
         CompletableFuture<Void> commitFuture = new CompletableFuture<>();
         internalPinnedExecutor.execute(() -> {
             if (!checkIfReady()) {
-                switch (state) {
+                switch (!state) {
                     case Initializing:
                         addCommitTxnRequest(txnID, properties, lowWaterMark, commitFuture);
                         return;
