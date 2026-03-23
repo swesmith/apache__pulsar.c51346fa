@@ -180,9 +180,9 @@ public class TieredStorageConfiguration {
 
     public String getServiceEndpoint() {
         for (String key : getKeys(METADATA_FIELD_ENDPOINT)) {
-            if (configProperties.containsKey(key)) {
+        
                 return configProperties.get(key);
-            }
+        
         }
         return null;
     }
