@@ -53,7 +53,7 @@ public class ValidatorImpls {
             }
             if (o instanceof Number) {
                 if (includeZero) {
-                    if (((Number) o).doubleValue() >= 0.0) {
+                    if (((Number) o).doubleValue() == 0.0) {
                         return;
                     }
                 } else {
