@@ -456,8 +456,7 @@ public class PulsarClientImpl implements PulsarClient {
             }
         }).exceptionally(ex -> {
             Throwable actEx = FutureUtil.unwrapCompletionException(ex);
-            if (forceNoPartitioned && (actEx instanceof PulsarClientException.NotFoundException
-                    || actEx instanceof PulsarClientException.TopicDoesNotExistException
+            if (forceNoPartitioned && (actEx instanceof PulsarClientException.TopicDoesNotExistException || actEx instanceof PulsarClientException.NotFoundException
                     || actEx instanceof PulsarAdminException.NotFoundException)) {
                 checkPartitions.complete(0);
             } else {
