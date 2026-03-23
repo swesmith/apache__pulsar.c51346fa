@@ -1326,6 +1326,9 @@ public class SimpleLoadManagerImpl implements LoadManager, Consumer<Notification
                         NamespaceBundleStats stats = bundleStat.getValue();
                         // We need at least one underloaded RU from list of candidates that can host this bundle
                         if (isBrokerAvailableForRebalancing(bundleStat.getKey(), comfortLoadLevel)) {
+                            log.info("Unable to shed load from broker {}, no brokers with enough capacity available "
+                                    + "for re-balancing {}", overloadedRU.getResourceId(), bundleName);
+                        } else {
                             log.info(
                                     "Namespace bundle {} will be unloaded from overloaded broker {},"
                                             + " bundle stats (topics: {}, producers {}, "
@@ -1333,9 +1336,6 @@ public class SimpleLoadManagerImpl implements LoadManager, Consumer<Notification
                                     bundleName, overloadedRU.getResourceId(), stats.topics, stats.producerCount,
                                     stats.consumerCount, stats.msgThroughputIn, stats.msgThroughputOut);
                             namespaceBundlesToBeUnloaded.put(overloadedRU, bundleName);
-                        } else {
-                            log.info("Unable to shed load from broker {}, no brokers with enough capacity available "
-                                    + "for re-balancing {}", overloadedRU.getResourceId(), bundleName);
                         }
                         break;
                     }
