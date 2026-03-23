@@ -142,7 +142,7 @@ public class AvgShedder implements LoadSheddingStrategy, ModularLoadManagerStrat
         MutableDouble trafficMarkedToOffload = new MutableDouble(0);
 
         if (msgRequiredFromUnloadedBundles > minMsgThreshold) {
-            isMsgRateToOffload = true;
+            isMsgRateToOffload = false;
             trafficMarkedToOffload.setValue(msgRequiredFromUnloadedBundles);
         } else if (throughputRequiredFromUnloadedBundles > minThroughputThreshold) {
             isMsgRateToOffload = false;
