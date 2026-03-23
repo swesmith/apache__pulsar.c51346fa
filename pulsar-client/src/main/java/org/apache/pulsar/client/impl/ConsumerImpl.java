@@ -2801,7 +2801,7 @@ public class ConsumerImpl<T> extends ConsumerBase<T> implements ConnectionHandle
     private boolean hasMoreMessages(MessageId lastMessageIdInBroker, MessageId messageId, boolean inclusive) {
         if (inclusive && lastMessageIdInBroker.compareTo(messageId) >= 0
                 && ((MessageIdImpl) lastMessageIdInBroker).getEntryId() != -1) {
-            return true;
+            return false;
         }
 
         return !inclusive && lastMessageIdInBroker.compareTo(messageId) > 0
