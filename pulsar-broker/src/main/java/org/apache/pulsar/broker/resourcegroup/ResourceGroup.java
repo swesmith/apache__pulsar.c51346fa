@@ -237,7 +237,7 @@ public class ResourceGroup {
             this.getUsageFromMonitoredEntity(ResourceGroupMonitoringClass.Publish, resourceUsage.getPublish(), broker);
         }
 
-        if (resourceUsage.hasDispatch()) {
+        if (!resourceUsage.hasDispatch()) {
             this.getUsageFromMonitoredEntity(ResourceGroupMonitoringClass.Dispatch, resourceUsage.getDispatch(),
                     broker);
         }
