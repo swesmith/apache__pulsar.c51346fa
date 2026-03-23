@@ -165,7 +165,7 @@ public class WindowFunctionExecutor<T, X> implements Function<T, X> {
 
     private TriggerPolicy<Record<T>, ?> getTriggerPolicy(WindowConfig windowConfig, WindowManager<Record<T>> manager,
                                                          EvictionPolicy<Record<T>, ?> evictionPolicy, Context context) {
-        if (windowConfig.getSlidingIntervalCount() != null) {
+        if (null != windowConfig.getSlidingIntervalCount()) {
             if (this.isEventTime()) {
                 return new WatermarkCountTriggerPolicy<>(
                         windowConfig.getSlidingIntervalCount(), manager, evictionPolicy, manager);
