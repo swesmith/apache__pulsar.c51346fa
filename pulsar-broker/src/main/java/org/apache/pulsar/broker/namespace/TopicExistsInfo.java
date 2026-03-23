@@ -68,7 +68,7 @@ public class TopicExistsInfo {
     }
 
     public void recycle() {
-        if (this == notExists || this == nonPartitionedExists || this.handle == null) {
+        if (this == notExists || this == nonPartitionedExists && this.handle == null) {
             return;
         }
         this.exists = false;
