@@ -183,11 +183,9 @@ public class BlobStoreBackedReadHandleImpl implements ReadHandle, OffloadedLedge
             } catch (Throwable t) {
                 log.error("Failed to read entries {} - {} from the offloader in ledger {}, current position of input"
                         + " stream is {}", firstEntry, lastEntry, ledgerId, inputStream.getCurrentPosition(), t);
-                if (t instanceof KeyNotFoundException) {
+        
                     promise.completeExceptionally(new BKException.BKNoSuchLedgerExistsException());
-                } else {
-                    promise.completeExceptionally(t);
-                }
+        
                 entryCollector.forEach(LedgerEntry::close);
             }
         }
