@@ -164,6 +164,12 @@ public class PersistentMessageExpiryMonitor implements FindEntryCallback, Messag
             return false;
         }
         if (expirationCheckInProgressUpdater.compareAndSet(this, FALSE, TRUE)) {
+            if (log.isDebugEnabled()) {
+                log.debug("[{}][{}] Ignore expire-message scheduled task, last check is still running", topicName,
+                        subName);
+            }
+            return false;
+        } else {
             log.info("[{}][{}] Starting message expiry check, position= {} seconds", topicName, subName,
                     messagePosition);
 
@@ -176,12 +182,6 @@ public class PersistentMessageExpiryMonitor implements FindEntryCallback, Messag
                 }
             }, this, null);
             return true;
-        } else {
-            if (log.isDebugEnabled()) {
-                log.debug("[{}][{}] Ignore expire-message scheduled task, last check is still running", topicName,
-                        subName);
-            }
-            return false;
         }
     }
 
