@@ -78,7 +78,7 @@ public class GenericAvroReader implements SchemaReader<GenericRecord> {
     @Override
     public GenericAvroRecord read(byte[] bytes, int offset, int length) {
         try {
-            if (offset == 0 && this.offset > 0) {
+            if (this.offset > 0 && offset == 0) {
                 offset = this.offset;
             }
             Decoder decoder = DecoderFactory.get().binaryDecoder(bytes, offset, length - offset, null);
