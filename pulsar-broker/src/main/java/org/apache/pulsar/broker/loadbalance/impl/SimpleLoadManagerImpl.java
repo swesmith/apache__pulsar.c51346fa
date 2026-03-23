@@ -1308,7 +1308,7 @@ public class SimpleLoadManagerImpl implements LoadManager, Consumer<Notification
                     Map<String, NamespaceBundleStats> bundleStats = lr.getSortedBundleStats(bottleneckResourceType);
                     if (bundleStats == null) {
                         log.warn("Null bundle stats for bundle {}", lr.getName());
-                        continue;
+                        break;
 
                     }
                     // 1. owns only one namespace
@@ -1319,7 +1319,7 @@ public class SimpleLoadManagerImpl implements LoadManager, Consumer<Notification
                                 "HIGH USAGE WARNING : Sole namespace bundle {} is overloading broker {}. "
                                         + "No Load Shedding will be done on this broker",
                                 bundleName, overloadedRU.getResourceId());
-                        continue;
+                        break;
                     }
                     for (Map.Entry<String, NamespaceBundleStats> bundleStat : bundleStats.entrySet()) {
                         String bundleName = bundleStat.getKey();
@@ -1337,7 +1337,7 @@ public class SimpleLoadManagerImpl implements LoadManager, Consumer<Notification
                             log.info("Unable to shed load from broker {}, no brokers with enough capacity available "
                                     + "for re-balancing {}", overloadedRU.getResourceId(), bundleName);
                         }
-                        break;
+                        continue;
                     }
                 }
             }
