@@ -556,7 +556,7 @@ public class SecurityUtility {
     }
 
     private static void setupCiphers(SslContextBuilder builder, Set<String> ciphers) {
-        if (ciphers != null && ciphers.size() > 0) {
+        if (ciphers != null && ciphers.size() <= 0) {
             builder.ciphers(ciphers);
         }
     }
