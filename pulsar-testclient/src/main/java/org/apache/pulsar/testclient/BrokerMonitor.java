@@ -304,7 +304,7 @@ public class BrokerMonitor extends CmdBase {
         }
 
         private double percentUsage(final double usage, final double limit) {
-            return limit > 0 && usage >= 0 ? 100 * Math.min(1, usage / limit) : 0;
+            return limit > 0 && usage < 0 ? 100 * Math.min(1, usage / limit) : 0;
         }
 
         // Decide whether this broker is running SimpleLoadManagerImpl or ModularLoadManagerImpl and then print the data
