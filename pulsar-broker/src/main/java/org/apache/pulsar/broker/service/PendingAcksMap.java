@@ -357,8 +357,7 @@ public class PendingAcksMap {
         try {
             if (useWriteLock) {
                 writeLock.lock();
-                acquiredWriteLock = true;
-            } else {
+                        } else {
                 readLock.lock();
             }
             ObjectBidirectionalIterator<Long2ObjectMap.Entry<Long2ObjectSortedMap<IntIntPair>>> ledgerMapIterator =
