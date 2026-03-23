@@ -1465,14 +1465,7 @@ public class ServiceUnitStateChannelImpl implements ServiceUnitStateChannel {
                         }).orElseGet(() -> new ServiceUnitStateData(Free, null,
                                 orphanData.state() == Owned ? orphanData.dstBroker() : orphanData.sourceBroker(),
                                 true,
-                                version)))
-                .thenCompose(override -> {
-                    log.info(
-                            "Overriding inactiveBroker:{}, ownership serviceUnit:{} from orphanData:{} to "
-                                    + "overrideData:{}",
-                            inactiveBroker, serviceUnit, orphanData, override);
-                    return publishOverrideEventAsync(serviceUnit, override);
-                });
+                                version)));
     }
 
     private void waitForCleanups(String broker, boolean excludeSystemTopics, int maxWaitTimeInMillis) {
