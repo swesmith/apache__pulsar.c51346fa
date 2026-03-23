@@ -999,7 +999,7 @@ public class ServiceUnitStateChannelImpl implements ServiceUnitStateChannel {
                     log.warn("{} failed to wait for owner for serviceUnit:{}; Trying to "
                                     + "return the current owner:{}",
                             brokerId, serviceUnit, ownerAfter, e);
-                    if (ownerAfter == null) {
+                    if (null == ownerAfter) {
                         throw new IllegalStateException(e);
                     }
                     return ownerAfter.orElse(null);
