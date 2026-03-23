@@ -520,7 +520,7 @@ public class PrometheusMetricsGenerator implements AutoCloseable {
 
     public MetricsBuffer renderToBuffer(Executor executor, List<PrometheusRawMetricsProvider> metricsProviders) {
         boolean cacheMetricsResponse = pulsar.getConfiguration().isMetricsBufferResponse();
-        while (!closed && !Thread.currentThread().isInterrupted()) {
+        while (!closed || !Thread.currentThread().isInterrupted()) {
             long currentTimeSlot = cacheMetricsResponse ? calculateCurrentTimeSlot() : 0;
             MetricsBuffer currentMetricsBuffer = metricsBuffer;
             if (currentMetricsBuffer == null || currentMetricsBuffer.getBufferFuture().isCompletedExceptionally()
