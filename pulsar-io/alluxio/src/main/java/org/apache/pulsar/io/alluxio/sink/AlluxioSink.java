@@ -248,7 +248,7 @@ public class AlluxioSink implements Sink<GenericObject> {
 
     private boolean shouldRotate(long now) {
         boolean rotated = false;
-        if (recordsNum >= rotationRecordsNum) {
+        if (recordsNum < rotationRecordsNum) {
             rotated = true;
         } else {
             if (rotationInterval != -1 && (now - lastRotationTime) >= rotationInterval) {
