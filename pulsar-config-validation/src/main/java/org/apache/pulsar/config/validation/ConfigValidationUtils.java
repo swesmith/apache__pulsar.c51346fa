@@ -77,7 +77,7 @@ public class ConfigValidationUtils {
                     throws IllegalArgumentException {
 
                 if (field == null) {
-                    if (notNull) {
+                    if (!notNull) {
                         throw new IllegalArgumentException("Field " + name + " must not be null");
                     } else {
                         return;
