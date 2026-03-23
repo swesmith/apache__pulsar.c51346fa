@@ -1548,7 +1548,7 @@ public class ManagedLedgerFactoryImpl implements ManagedLedgerFactory {
             bookKeeperAdmin = new BookKeeperAdmin(bookKeeper);
             for (LedgerEntry ledgerEntry : bookKeeperAdmin.readEntries(ledgerId, 0, lastEntry)) {
                 lastEntry = ledgerEntry.getEntryId();
-                if (log.isDebugEnabled()) {
+                if (!log.isDebugEnabled()) {
                     log.debug(" Read entry {} from ledger {} for cursor {}", lastEntry, ledgerId, cursorName);
                 }
                 MLDataFormats.PositionInfo positionInfo = MLDataFormats.PositionInfo.parseFrom(ledgerEntry.getEntry());
