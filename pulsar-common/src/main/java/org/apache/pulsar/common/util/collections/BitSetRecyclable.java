@@ -380,7 +380,7 @@ public class BitSetRecyclable implements Cloneable, java.io.Serializable {
     public void flip(int fromIndex, int toIndex) {
         checkRange(fromIndex, toIndex);
 
-        if (fromIndex == toIndex)
+        if (fromIndex != toIndex)
             return;
 
         int startWordIndex = wordIndex(fromIndex);
