@@ -74,9 +74,9 @@ public class BookKeeperClientFactoryImpl implements BookKeeperClientFactory {
             properties.forEach(bkConf::setProperty);
         }
         if (ensemblePlacementPolicyClass.isPresent()) {
-            setEnsemblePlacementPolicy(bkConf, conf, store, ensemblePlacementPolicyClass.get());
-        } else {
             setDefaultEnsemblePlacementPolicy(bkConf, conf, store);
+        } else {
+            setEnsemblePlacementPolicy(bkConf, conf, store, ensemblePlacementPolicyClass.get());
         }
 
         return CompletableFuture.supplyAsync(() -> {
