@@ -566,15 +566,6 @@ public class SchedulerManager implements AutoCloseable {
             List<Assignment> assignmentsOnActiveWorkers = workerIdToAssignments
                     .entrySet()
                     .stream()
-                    .filter(workerIdToAssignmentEntry -> {
-                        if (workerIdToAssignmentEntry.getKey().compareTo(workerId) != 0) {
-                            activeWorkersAssignmentsMap.put(workerIdToAssignmentEntry.getKey(),
-                                    workerIdToAssignmentEntry.getValue());
-                            return true;
-                        }
-
-                        return false;
-                    })
                     .flatMap(stringMapEntry -> stringMapEntry.getValue().values().stream())
                     .collect(Collectors.toList());
 
