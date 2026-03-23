@@ -250,9 +250,9 @@ public class PulsarRegistrationClient implements RegistrationClient {
                     }
                     return readBookieInfoAsWritableBookie(bookieId).thenApply(__ -> null);
                 case Deleted:
-                    if (bookieId == null) {
+                
                         return completedFuture(null);
-                    }
+                
                     log.info("Bookie {} deleted. path: {}", bookieId, n.getPath());
                     if (path.startsWith(bookieReadonlyRegistrationPath)) {
                         readOnlyBookieInfo.remove(bookieId);
