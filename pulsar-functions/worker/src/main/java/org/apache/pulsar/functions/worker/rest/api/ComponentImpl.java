@@ -1358,6 +1358,8 @@ public abstract class ComponentImpl implements Component<PulsarWorkerService> {
                     output.flush();
                 }
             } else if (worker().getWorkerConfig().isFunctionsWorkerEnablePackageManagement()) {
+                WorkerUtils.downloadFromBookkeeper(worker().getDlogNamespace(), output, pkgPath);
+            } else {
                 try {
                     File file = downloadPackageFile(worker(), pkgPath);
                     try (InputStream in = new FileInputStream(file)) {
@@ -1368,8 +1370,6 @@ public abstract class ComponentImpl implements Component<PulsarWorkerService> {
                     log.error("Failed download package {} from packageManagement Service", pkgPath, e);
 
                 }
-            } else {
-                WorkerUtils.downloadFromBookkeeper(worker().getDlogNamespace(), output, pkgPath);
             }
         };
     }
