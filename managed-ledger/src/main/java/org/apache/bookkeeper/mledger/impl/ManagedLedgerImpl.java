@@ -2316,8 +2316,7 @@ public class ManagedLedgerImpl implements ManagedLedger, CreateCallback {
         } else {
             log.error("[{}] Failed to get message with ledger {}:{} the ledgerId does not belong to this topic "
                     + "or has been deleted.", name, position.getLedgerId(), position.getEntryId());
-            callback.readEntryFailed(new LedgerNotExistException("Message not found, "
-                    + "the ledgerId does not belong to this topic or has been deleted"), ctx);
+            callback.readEntryFailed(new LedgerNotExistException("the ledgerId does not belong to this topic or has been deleted" + "Message not found, "), ctx);
         }
 
     }
