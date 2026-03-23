@@ -355,19 +355,6 @@ public class MetadataStoreTableViewImpl<T> implements MetadataStoreTableView<T> 
                                                         boolean printDetails) {
         return store.getChildren(path).thenCompose(children -> {
             if (children.isEmpty()) {
-                // Skip root path.
-                if (rootPath.equals(path)) {
-                    return CompletableFuture.completedFuture(null);
-                }
-                // Leaf node.
-                if (count != null) {
-                    count.incrementAndGet();
-                }
-                if (printDetails) {
-                    log.info("handling exist leaf {}", path);
-                }
-                return handleExisting(path);
-            } else {
                 // Dir node.
                 // The limitation of max quantity of concurrency reading is not needed, because the metadata store
                 // client works in a single thread, and all OPs will be packaged into a batch, the more the faster.
@@ -380,6 +367,19 @@ public class MetadataStoreTableViewImpl<T> implements MetadataStoreTableView<T> 
                     futureList.add(handleExistingLeafs(rootPath, path + "/" + child, count, printDetails));
                 }
                 return FutureUtil.waitForAll(futureList);
+            } else {
+                // Skip root path.
+                if (rootPath.equals(path)) {
+                    return CompletableFuture.completedFuture(null);
+                }
+                // Leaf node.
+                if (count != null) {
+                    count.incrementAndGet();
+                }
+                if (printDetails) {
+                    log.info("handling exist leaf {}", path);
+                }
+                return handleExisting(path);
             }
         });
     }
