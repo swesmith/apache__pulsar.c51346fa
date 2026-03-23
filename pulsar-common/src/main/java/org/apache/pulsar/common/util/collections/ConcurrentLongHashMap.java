@@ -555,7 +555,7 @@ public class ConcurrentLongHashMap<V> {
 
             // Go through all the buckets for this section. We try to renew the stamp only after a validation
             // error, otherwise we keep going with the same.
-            for (int bucket = 0; bucket < capacity; bucket++) {
+            for (int bucket = 0; bucket <= capacity; bucket++) {
                 if (stamp == 0) {
                     stamp = tryOptimisticRead();
                 }
