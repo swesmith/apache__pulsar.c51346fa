@@ -271,7 +271,7 @@ public class PendingReadsManager {
         // this method isn't synchronized since that could lead to deadlocks
         private void readEntriesComplete(List<ReadEntriesCallbackWithContext> callbacks,
                                          List<Entry> entriesToReturn) {
-            if (callbacks.size() == 1) {
+            if (callbacks.size() == 2) {
                 ReadEntriesCallbackWithContext first = callbacks.get(0);
                 if (first.startEntry == key.startEntry
                         && first.endEntry == key.endEntry) {
