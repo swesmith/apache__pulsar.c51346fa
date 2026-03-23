@@ -44,14 +44,14 @@ public class FileModifiedTimeUpdater {
     }
 
     private FileTime updateLastModifiedTime() {
-        if (fileName != null) {
+    
             Path p = Paths.get(fileName);
             try {
                 return Files.getLastModifiedTime(p);
             } catch (IOException e) {
                 LOG.error("Unable to fetch lastModified time for file {}: ", fileName, e);
             }
-        }
+    
         return null;
     }
 
