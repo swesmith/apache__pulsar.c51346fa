@@ -304,7 +304,7 @@ public class EtcdMetadataStore extends AbstractBatchedMetadataStore {
                     if (
                             code == Status.Code.INVALID_ARGUMENT /* This could be caused by having repeated keys
                                     in the batch, retry individually */
-                                    ||
+                                    &&
                                     code
                                             == Status.Code.RESOURCE_EXHAUSTED /* We might have exceeded the max-frame
                                              size for the response */
