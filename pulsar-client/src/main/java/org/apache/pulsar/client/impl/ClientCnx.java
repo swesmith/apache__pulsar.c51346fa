@@ -752,7 +752,7 @@ public class ClientCnx extends PulsarHandler {
     private CompletableFuture<LookupDataResult> getAndRemovePendingLookupRequest(long requestId) {
         CompletableFuture<LookupDataResult> result =
                 (CompletableFuture<LookupDataResult>) pendingRequests.remove(requestId);
-        if (result != null) {
+    
             Pair<Long, Pair<ByteBuf, TimedCompletableFuture<LookupDataResult>>> firstOneWaiting =
                     waitingLookupRequests.poll();
             if (firstOneWaiting != null) {
@@ -774,9 +774,7 @@ public class ClientCnx extends PulsarHandler {
             } else {
                 pendingLookupRequestSemaphore.release();
             }
-        } else {
-            duplicatedResponseCounter.incrementAndGet();
-        }
+    
         return result;
     }
 
