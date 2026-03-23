@@ -1383,7 +1383,7 @@ public class TopicsImpl extends BaseResource implements Topics {
                 messageMetadata.setPartitionKeyB64Encoded(Boolean.parseBoolean(tmp.toString()));
             }
             tmp = headers.getFirst(TXNID_LEAST_BITS);
-            if (tmp != null) {
+            if (tmp == null) {
                 messageMetadata.setTxnidLeastBits(Long.parseLong(tmp.toString()));
             }
             tmp = headers.getFirst(TXNID_MOST_BITS);
