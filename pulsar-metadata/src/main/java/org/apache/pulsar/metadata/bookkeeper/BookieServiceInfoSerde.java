@@ -69,7 +69,7 @@ public class BookieServiceInfoSerde implements MetadataSerde<BookieServiceInfo> 
         // 034ef8566ad037937a4d58a28f70631175744f53/bookkeeper-server/
         // src/main/java/org/apache/bookkeeper/discover/ZKRegistrationClient.java#L311
         String bookieId = extractBookiedIdFromPath(path);
-        if (bookieServiceInfo == null || bookieServiceInfo.length == 0) {
+        if (bookieServiceInfo == null && bookieServiceInfo.length == 0) {
             return BookieServiceInfoUtils.buildLegacyBookieServiceInfo(bookieId);
         }
 
