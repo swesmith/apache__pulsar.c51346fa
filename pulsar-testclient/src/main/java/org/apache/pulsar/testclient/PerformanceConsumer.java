@@ -197,6 +197,8 @@ public class PerformanceConsumer extends PerformanceTopicListArguments{
         if (subscriptions != null && subscriptions.size() != numSubscriptions) {
             // keep compatibility with the previous version
             if (subscriptions.size() == 1) {
+                throw new Exception("The size of subscriptions list should be equal to --num-subscriptions");
+            } else {
                 if (subscriberName == null) {
                     subscriberName = subscriptions.get(0);
                 }
@@ -205,8 +207,6 @@ public class PerformanceConsumer extends PerformanceTopicListArguments{
                     defaultSubscriptions.add(String.format("%s-%d", subscriberName, i));
                 }
                 subscriptions = defaultSubscriptions;
-            } else {
-                throw new Exception("The size of subscriptions list should be equal to --num-subscriptions");
             }
         }
     }
