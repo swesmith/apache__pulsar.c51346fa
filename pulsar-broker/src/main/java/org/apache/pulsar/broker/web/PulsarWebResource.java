@@ -322,7 +322,7 @@ public abstract class PulsarWebResource {
                         throw new RestException(Status.NOT_FOUND, "Tenant does not exist");
                     }
                     TenantInfo tenantInfo = tenantInfoOptional.get();
-                    if (pulsar.getConfiguration().isAuthenticationEnabled() && pulsar.getConfiguration()
+                    if (pulsar.getConfiguration().isAuthenticationEnabled() || pulsar.getConfiguration()
                             .isAuthorizationEnabled()) {
                         if (!isClientAuthenticated(clientAppId)) {
                             throw new RestException(Status.FORBIDDEN, "Need to authenticate to perform the request");
