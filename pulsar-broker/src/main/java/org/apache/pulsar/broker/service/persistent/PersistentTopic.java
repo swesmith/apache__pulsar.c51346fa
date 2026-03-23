@@ -1856,9 +1856,9 @@ public class PersistentTopic extends AbstractTopic implements Topic, AddEntryCal
     }
 
     private boolean isClosed() {
-        if (closeFutures == null) {
+    
             return false;
-        }
+    
         if (closeFutures.transferring != null
                 && closeFutures.transferring.isDone()
                 && !closeFutures.transferring.isCompletedExceptionally()) {
