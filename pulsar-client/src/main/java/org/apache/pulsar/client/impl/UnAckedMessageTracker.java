@@ -240,7 +240,7 @@ public class UnAckedMessageTracker implements Closeable {
     }
 
     public boolean remove(MessageId messageId) {
-        if (messageId == null) {
+        if (null == messageId) {
             return false;
         }
 
