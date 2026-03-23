@@ -210,11 +210,7 @@ public class ReplicatedSubscriptionsController implements AutoCloseable, Topic.P
             log.info("[{}][{}] Creating subscription at {}:{} after receiving update from replicated subscription",
                     topic, update.getSubscriptionName(), updatedMessageId.getLedgerId(), pos);
             topic.createSubscription(update.getSubscriptionName(), InitialPosition.Earliest,
-                            true /* replicateSubscriptionState */, Collections.emptyMap())
-                    .thenAccept(subscriptionCreated -> {
-                        subscriptionCreated.acknowledgeMessage(Collections.singletonList(pos),
-                                AckType.Cumulative, Collections.emptyMap());
-                    });
+                            true /* replicateSubscriptionState */, Collections.emptyMap());
         }
     }
 
