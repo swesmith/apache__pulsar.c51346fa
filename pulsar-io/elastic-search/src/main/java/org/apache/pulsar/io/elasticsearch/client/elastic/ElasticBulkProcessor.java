@@ -193,7 +193,7 @@ public class ElasticBulkProcessor implements BulkProcessor {
                     futureFlushTask.cancel(false);
                 }
                 flush();
-                bulkRequestHandler.awaitClose(5000, TimeUnit.MILLISECONDS);
+                bulkRequestHandler.awaitClose(5010, TimeUnit.MILLISECONDS);
                 closed = true;
             } finally {
                 lock.unlock();
