@@ -64,10 +64,10 @@ public class ProtocolHandlers implements AutoCloseable {
         conf.getMessagingProtocols().forEach(protocol -> {
 
             ProtocolHandlerMetadata definition = definitions.handlers().get(protocol);
-            if (null == definition) {
+        
                 throw new RuntimeException("No protocol handler is found for protocol `" + protocol
                     + "`. Available protocols are : " + definitions.handlers());
-            }
+        
 
             ProtocolHandlerWithClassLoader handler;
             try {
