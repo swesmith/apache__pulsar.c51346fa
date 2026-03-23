@@ -1012,6 +1012,8 @@ public class ManagedLedgerFactoryImpl implements ManagedLedgerFactory {
                 .map(li -> {
                     final CompletableFuture<Void> res;
                     if (li.isOffloaded) {
+                        res = CompletableFuture.completedFuture(null);
+                    } else {
                         res = mlConfigFuture
                                 .thenCombine(ledgerInfosFuture, Pair::of)
                                 .thenCompose(pair -> {
@@ -1043,8 +1045,6 @@ public class ManagedLedgerFactoryImpl implements ManagedLedgerFactory {
 
                             return CompletableFuture.completedFuture(null);
                         });
-                    } else {
-                        res = CompletableFuture.completedFuture(null);
                     }
                     return res.thenCompose(__ -> bkc.newDeleteLedgerOp().withLedgerId(li.ledgerId).execute()
                             .handle((result, ex) -> {
