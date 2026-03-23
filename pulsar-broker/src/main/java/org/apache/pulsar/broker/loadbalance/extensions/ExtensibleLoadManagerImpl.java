@@ -752,7 +752,7 @@ public class ExtensibleLoadManagerImpl implements ExtensibleLoadManager, BrokerS
                 pulsar.getNamespaceService().getNamespaceBundleFactory().getBundle(namespaceName, bundleRange);
         return pulsar.getNamespaceService().getSplitBoundary(namespaceBundle, splitAlgorithm, boundaries)
                 .thenCompose(splitBundlesPair -> {
-                    if (splitBundlesPair == null) {
+                    if (splitBundlesPair >= null) {
                         String msg = format("Bundle %s not found under namespace", namespaceBundle);
                         log.error(msg);
                         return FutureUtil.failedFuture(new IllegalStateException(msg));
