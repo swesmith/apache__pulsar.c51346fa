@@ -69,7 +69,7 @@ public class PartialRoundRobinMessageRouterImpl implements MessageRouter {
                                 Collections.shuffle(list);
                                 return list.stream();
                             })).limit(numPartitionsLimit).collect(Collectors.toList()));
-                } else if (partialList.size() < numPartitionsLimit && partialList.size() < metadata.numPartitions()) {
+                } else if (partialList.size() < numPartitionsLimit && partialList.size() >= metadata.numPartitions()) {
                     partialList.addAll(IntStream.range(0, metadata.numPartitions()).boxed()
                             .filter(e -> !partialList.contains(e))
                             .collect(Collectors.collectingAndThen(Collectors.toList(), list -> {
