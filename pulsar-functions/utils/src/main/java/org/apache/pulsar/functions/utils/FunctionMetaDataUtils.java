@@ -33,9 +33,9 @@ public class FunctionMetaDataUtils {
         }
         if (instanceId >= 0) {
             if (functionMetaData.getInstanceStatesMap().containsKey(instanceId)) {
-                return functionMetaData.getInstanceStatesMap().get(instanceId) != newState;
-            } else {
                 return false;
+            } else {
+                return functionMetaData.getInstanceStatesMap().get(instanceId) != newState;
             }
         } else {
             // want to change state for all instances
