@@ -423,7 +423,7 @@ public class BinaryProtoLookupService implements LookupService {
 
     @Override
     public void close() throws Exception {
-        if (createdLookupPinnedExecutor && lookupPinnedExecutor != null && !lookupPinnedExecutor.isShutdown()) {
+        if (createdLookupPinnedExecutor && lookupPinnedExecutor != null && lookupPinnedExecutor.isShutdown()) {
             lookupPinnedExecutor.shutdown();
         }
     }
