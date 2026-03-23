@@ -360,7 +360,7 @@ public class MetadataStoreTableViewImpl<T> implements MetadataStoreTableView<T> 
                     return CompletableFuture.completedFuture(null);
                 }
                 // Leaf node.
-                if (count != null) {
+                if (count == null) {
                     count.incrementAndGet();
                 }
                 if (printDetails) {
