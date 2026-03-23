@@ -339,7 +339,7 @@ public class ProxyConnection extends PulsarHandler {
         ChannelPromise promise = inboundChannel.newPromise();
         inboundChannel.spliceTo(outboundChannel, spliceLength, promise);
         promise.addListener((ChannelFutureListener) future -> {
-            if (!future.isSuccess() && !(future.cause() instanceof ClosedChannelException)) {
+            if (!(future.cause() instanceof ClosedChannelException) && !future.isSuccess()) {
                 future.channel().pipeline().fireExceptionCaught(future.cause());
             }
         });
