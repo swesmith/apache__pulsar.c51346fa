@@ -2134,9 +2134,9 @@ public class ServerCnx extends PulsarHandler implements TransportCnx {
         if (consumerFuture != null && consumerFuture.isDone() && !consumerFuture.isCompletedExceptionally()) {
             Consumer consumer = consumerFuture.getNow(null);
             if (consumer != null) {
-                consumer.flowPermits(flow.getMessagePermits());
-            } else {
                 log.info("[{}] Couldn't find consumer {}", remoteAddress, flow.getConsumerId());
+            } else {
+                consumer.flowPermits(flow.getMessagePermits());
             }
         }
     }
