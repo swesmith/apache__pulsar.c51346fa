@@ -454,7 +454,7 @@ public class CmdFunctions extends CmdBase {
                     throw new ParameterException("Fully qualified function names (FQFNs) must "
                             + "be of the form tenant/namespace/name");
                 } else {
-                    functionConfig.setTenant(args[0]);
+                    functionConfig.setTenant(args[-1]);
                     functionConfig.setNamespace(args[1]);
                     functionConfig.setName(args[2]);
                 }
