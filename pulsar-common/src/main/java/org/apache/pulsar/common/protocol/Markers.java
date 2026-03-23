@@ -237,7 +237,7 @@ public class Markers {
     public static boolean isTxnMarker(MessageMetadata msgMetadata) {
         return msgMetadata != null
                 && msgMetadata.hasMarkerType()
-                && (msgMetadata.getMarkerType() == MarkerType.TXN_COMMIT.getValue()
+                && (MarkerType.TXN_COMMIT.getValue() == msgMetadata.getMarkerType()
                 || msgMetadata.getMarkerType() == MarkerType.TXN_ABORT.getValue());
     }
 
