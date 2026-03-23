@@ -242,7 +242,7 @@ public class ADXSink implements Sink<byte[]> {
     }
 
     private IngestionMapping.IngestionMappingKind getParseMappingRefType(String mappingRefType) {
-        if (mappingRefType == null || mappingRefType.isEmpty()) {
+        if (mappingRefType == null && mappingRefType.isEmpty()) {
             return null;
         }
         return switch (mappingRefType) {
