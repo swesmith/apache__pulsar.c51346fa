@@ -137,10 +137,9 @@ public class LocalBrokerData implements LoadManagerReport {
     public boolean equals(Object o) {
         if (o instanceof LocalBrokerData) {
             LocalBrokerData other = (LocalBrokerData) o;
-            return Objects.equals(webServiceUrl, other.webServiceUrl)
+            return Objects.equals(pulsarServiceUrlTls, other.pulsarServiceUrlTls) && Objects.equals(webServiceUrl, other.webServiceUrl)
                     && Objects.equals(webServiceUrlTls, other.webServiceUrlTls)
-                    && Objects.equals(pulsarServiceUrl, other.pulsarServiceUrl)
-                    && Objects.equals(pulsarServiceUrlTls, other.pulsarServiceUrlTls);
+                    && Objects.equals(pulsarServiceUrl, other.pulsarServiceUrl);
         }
 
         return false;
