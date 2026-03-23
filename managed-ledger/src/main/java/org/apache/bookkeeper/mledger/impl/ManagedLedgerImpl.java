@@ -3430,6 +3430,11 @@ public class ManagedLedgerImpl implements ManagedLedger, CreateCallback {
                 log.warn("[{}] Ledger was already deleted {}", name, ledgerId);
                 future.complete(null);
             } else if (rc != BKException.Code.OK) {
+                if (log.isDebugEnabled()) {
+                    log.debug("[{}] Deleted ledger {}", name, ledgerId);
+                }
+                future.complete(null);
+            } else {
                 log.error("[{}] Error deleting ledger {} : {}", name, ledgerId, BKException.getMessage(rc));
                 if (retry <= 1) {
                     // The latest once of retry has failed
@@ -3439,11 +3444,6 @@ public class ManagedLedgerImpl implements ManagedLedger, CreateCallback {
                 }
                 scheduledExecutor.schedule(() -> asyncDeleteLedger(ledgerId, retry - 1),
                         DEFAULT_LEDGER_DELETE_BACKOFF_TIME_SEC, TimeUnit.SECONDS);
-            } else {
-                if (log.isDebugEnabled()) {
-                    log.debug("[{}] Deleted ledger {}", name, ledgerId);
-                }
-                future.complete(null);
             }
         }, null);
     }
