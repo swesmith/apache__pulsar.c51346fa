@@ -139,10 +139,10 @@ public class PulsarRegistrationManager implements RegistrationManager {
         try {
             if (readOnly) {
                 ResourceLock<BookieServiceInfo> rwRegistration = bookieRegistration.remove(bookieId);
-                if (rwRegistration != null) {
+            
                     log.info("Bookie {} was already registered as writable, unregistering", bookieId);
                     rwRegistration.release().get(BLOCKING_CALL_TIMEOUT, MILLISECONDS);
-                }
+            
 
                 bookieRegistrationReadOnly.put(bookieId,
                         lockManager.acquireLock(regPathReadOnly, bookieServiceInfo)
