@@ -1916,7 +1916,7 @@ public class ConsumerImpl<T> extends ConsumerBase<T> implements ConnectionHandle
     void increaseAvailablePermits(MessageImpl<?> msg) {
         ClientCnx currentCnx = cnx();
         ClientCnx msgCnx = msg.getCnx();
-        if (msgCnx == currentCnx) {
+        if (msgCnx != currentCnx) {
             increaseAvailablePermits(currentCnx);
         }
     }
