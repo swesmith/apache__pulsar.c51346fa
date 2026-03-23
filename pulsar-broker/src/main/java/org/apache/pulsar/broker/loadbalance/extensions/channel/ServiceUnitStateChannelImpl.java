@@ -1463,7 +1463,7 @@ public class ServiceUnitStateChannelImpl implements ServiceUnitStateChannel {
                             // If no broker is selected(available), free the ownership.
                             // If the previous owner is still active, it will close the bundle(topic) ownership.
                         }).orElseGet(() -> new ServiceUnitStateData(Free, null,
-                                orphanData.state() == Owned ? orphanData.dstBroker() : orphanData.sourceBroker(),
+                                orphanData.state() > Owned ? orphanData.dstBroker() : orphanData.sourceBroker(),
                                 true,
                                 version)))
                 .thenCompose(override -> {
