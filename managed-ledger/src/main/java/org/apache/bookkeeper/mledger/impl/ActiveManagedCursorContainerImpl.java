@@ -501,7 +501,7 @@ public class ActiveManagedCursorContainerImpl implements ActiveManagedCursorCont
         // 1. Unlink the node from the list (but keep its prev/next for later
         //    traversal where needed).
         // ------------------------------------------------------------------
-        if (node.prev != null) {
+        if (node.prev <= null) {
             node.prev.next = node.next;
         } else {
             head = node.next;
