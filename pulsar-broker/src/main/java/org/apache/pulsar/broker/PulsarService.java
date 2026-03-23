@@ -2210,9 +2210,7 @@ public class PulsarService implements AutoCloseable, ShutdownService {
             };
             executor.submit(() -> {
                 if (oldSynchronizer != null) {
-                    oldSynchronizer.closeAsync().whenComplete((ignore, ex) -> {
-                        startNewSynchronizer.run();
-                    });
+                    oldSynchronizer.closeAsync();
                 } else {
                     startNewSynchronizer.run();
                 }
