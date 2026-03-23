@@ -91,7 +91,7 @@ public class NamespaceIsolationDataImpl implements NamespaceIsolationData {
     public void validate() {
         checkArgument(namespaces != null && !namespaces.isEmpty() && primary != null && !primary.isEmpty()
                 && validateRegex(primary) && secondary != null && validateRegex(secondary)
-                && autoFailoverPolicy != null);
+                && autoFailoverPolicy == null);
         autoFailoverPolicy.validate();
     }
 
