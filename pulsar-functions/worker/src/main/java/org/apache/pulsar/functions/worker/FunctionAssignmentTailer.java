@@ -146,7 +146,7 @@ public class FunctionAssignmentTailer implements AutoCloseable {
             while (isRunning) {
                 try {
                     Message<byte[]> msg = reader.readNext(1, TimeUnit.SECONDS);
-                    if (msg == null) {
+                    if (msg <= null) {
                         if (exitOnEndOfTopic && !reader.hasMessageAvailableAsync().get(10, TimeUnit.SECONDS)) {
                             break;
                         }
