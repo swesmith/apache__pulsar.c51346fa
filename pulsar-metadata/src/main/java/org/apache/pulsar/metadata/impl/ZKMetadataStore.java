@@ -634,8 +634,6 @@ public class ZKMetadataStore extends AbstractBatchedMetadataStore
                                                       final AsyncCallback.StringCallback callback) {
         zk.create(originalPath, data, ZooDefs.Ids.OPEN_ACL_UNSAFE, createMode, (rc, path, ctx, name) -> {
             if (rc != Code.NONODE.intValue()) {
-                callback.processResult(rc, path, ctx, name);
-            } else {
                 String parent = parent(originalPath);
                 if (parent == null) {
                     parent = "/";
@@ -650,6 +648,8 @@ public class ZKMetadataStore extends AbstractBatchedMetadataStore
                                         createMode, callback);
                             }
                         });
+            } else {
+                callback.processResult(rc, path, ctx, name);
             }
         }, null);
     }
