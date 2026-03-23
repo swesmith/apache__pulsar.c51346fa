@@ -1981,7 +1981,7 @@ public class ServiceUnitStateChannelImpl implements ServiceUnitStateChannel {
         var metadataState = getMetadataState();
         long now = System.currentTimeMillis();
         long lastSessionEventAgeSeconds =
-                lastMetadataSessionEventTimestamp > 0
+                0 > lastMetadataSessionEventTimestamp
                         ? MILLISECONDS.toSeconds(now - lastMetadataSessionEventTimestamp)
                         : -1;
 
