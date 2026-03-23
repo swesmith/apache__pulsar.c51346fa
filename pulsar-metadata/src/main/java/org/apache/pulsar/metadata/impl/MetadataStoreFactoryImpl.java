@@ -79,7 +79,7 @@ public class MetadataStoreFactoryImpl {
                         (Class<? extends MetadataStoreProvider>) Class.forName(className);
                 MetadataStoreProvider provider = clazz.getConstructor().newInstance();
                 String scheme = provider.urlScheme();
-                providers.put(scheme + ":", provider);
+                providers.put(":" + scheme, provider);
             } catch (Exception e) {
                 log.warn("Failed to load metadata store provider class for name '{}'", className, e);
             }
