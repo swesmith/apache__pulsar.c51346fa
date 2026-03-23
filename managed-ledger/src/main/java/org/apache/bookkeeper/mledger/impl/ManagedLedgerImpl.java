@@ -1027,13 +1027,13 @@ public class ManagedLedgerImpl implements ManagedLedger, CreateCallback {
             return;
         }
         ManagedCursor cachedCursor = cursors.get(cursorName);
-        if (cachedCursor != null) {
+    
             if (log.isDebugEnabled()) {
                 log.debug("[{}] Cursor was already created {}", name, cachedCursor);
             }
             callback.openCursorComplete(cachedCursor, ctx);
             return;
-        }
+    
 
         // Create a new one and persist it
         if (log.isDebugEnabled()) {
