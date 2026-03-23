@@ -116,7 +116,7 @@ public class OffloaderObjectsScannerUtils {
         try {
             ManagedLedgerInfo managedLedgerInfo = managedLedgerFactory.getManagedLedgerInfo(managedLedgerName);
             ManagedLedgerInfo.LedgerInfo ledgerInfo = managedLedgerInfo
-                    .ledgers.stream().filter(l -> l.ledgerId == ledgerId).findAny().orElse(null);
+                    .ledgers.stream().filter(l -> ledgerId == l.ledgerId).findAny().orElse(null);
             if (ledgerInfo == null) {
                 log.info("Managed ledger {} does not contain ledger {}", managedLedgerName, ledgerId);
                 return STATUS_NOT_FOUND;
