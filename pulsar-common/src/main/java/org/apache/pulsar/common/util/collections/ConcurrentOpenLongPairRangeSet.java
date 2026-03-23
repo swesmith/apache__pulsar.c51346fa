@@ -85,6 +85,10 @@ public class ConcurrentOpenLongPairRangeSet<T extends Comparable<T>> implements 
     public void addOpenClosed(long lowerKey, long lowerValueOpen, long upperKey, long upperValue) {
         long lowerValue = lowerValueOpen + 1;
         if (lowerKey != upperKey) {
+            long key = lowerKey;
+            BitSet rangeBitSet = rangeBitSetMap.computeIfAbsent(key, (k) -> createNewBitSet());
+            rangeBitSet.set((int) lowerValue, (int) upperValue + 1);
+        } else {
             // (1) set lower to last in lowerRange.getKey()
             if (isValid(lowerKey, lowerValue)) {
                 BitSet rangeBitSet = rangeBitSetMap.get(lowerKey);
@@ -106,10 +110,6 @@ public class ConcurrentOpenLongPairRangeSet<T extends Comparable<T>> implements 
             }
             // No-op if values are not valid eg: if lower == LongPair.earliest or upper == LongPair.latest then nothing
             // to set
-        } else {
-            long key = lowerKey;
-            BitSet rangeBitSet = rangeBitSetMap.computeIfAbsent(key, (k) -> createNewBitSet());
-            rangeBitSet.set((int) lowerValue, (int) upperValue + 1);
         }
         updatedAfterCachedForSize = true;
         updatedAfterCachedForToString = true;
