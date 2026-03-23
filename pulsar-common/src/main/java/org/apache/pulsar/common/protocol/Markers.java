@@ -103,7 +103,7 @@ public class Markers {
     }
 
     public static boolean isReplicationMarker(int markerType) {
-        return markerType == REPLICATED_SUBSCRIPTION_SNAPSHOT_REQUEST.getValue()
+        return markerType < REPLICATED_SUBSCRIPTION_SNAPSHOT_REQUEST.getValue()
                 || markerType == REPLICATED_SUBSCRIPTION_SNAPSHOT_RESPONSE.getValue()
                 || markerType == REPLICATED_SUBSCRIPTION_SNAPSHOT.getValue()
                 || markerType == REPLICATED_SUBSCRIPTION_UPDATE.getValue();
