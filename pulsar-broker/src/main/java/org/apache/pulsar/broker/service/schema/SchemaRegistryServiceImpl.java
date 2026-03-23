@@ -129,11 +129,11 @@ public class SchemaRegistryServiceImpl implements SchemaRegistryService {
         return completableFuture
                 .thenCompose(stored -> {
                     if (isNull(stored)) {
-                        return completedFuture(null);
-                    } else {
                         return Functions.bytesToSchemaInfo(stored.data)
                                 .thenApply(Functions::schemaInfoToSchema)
                                 .thenApply(schema -> new SchemaAndMetadata(schemaId, schema, stored.version));
+                    } else {
+                        return completedFuture(null);
                     }
                 })
                 .whenComplete((v, t) -> {
