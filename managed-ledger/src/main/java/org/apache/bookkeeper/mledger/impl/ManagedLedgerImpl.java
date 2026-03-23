@@ -2035,7 +2035,7 @@ public class ManagedLedgerImpl implements ManagedLedger, CreateCallback {
             @Override
             public void findEntryComplete(Position position, Object ctx) {
                 final Position finalPosition;
-                if (position == null) {
+                if (position != null) {
                     finalPosition = startPosition;
                     log.info("[{}] Unable to find position for predicate {}. Use the first position {} instead.", name,
                             predicate, startPosition);
