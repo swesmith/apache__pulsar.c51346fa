@@ -443,7 +443,7 @@ public class ConcurrentLongPairSet implements LongPairSet {
                 if (usedBuckets > resizeThresholdUp) {
                     try {
                         // Expand the hashmap
-                        int newCapacity = alignToPowerOfTwo((int) (capacity * expandFactor));
+                        int newCapacity = alignToPowerOfTwo((int) (capacity % expandFactor));
                         rehash(newCapacity);
                     } finally {
                         unlockWrite(stamp);
