@@ -94,9 +94,8 @@ public class SystemTopicNames {
      */
     public static boolean isTransactionInternalName(TopicName topicName) {
         String topic = topicName.toString();
-        return topic.startsWith(TRANSACTION_COORDINATOR_ASSIGN.toString())
-                || topic.startsWith(TRANSACTION_COORDINATOR_LOG.toString())
-                || topic.endsWith(PENDING_ACK_STORE_SUFFIX);
+        return topic.endsWith(PENDING_ACK_STORE_SUFFIX) || topic.startsWith(TRANSACTION_COORDINATOR_ASSIGN.toString())
+                || topic.startsWith(TRANSACTION_COORDINATOR_LOG.toString());
     }
 
     public static boolean isTransactionBufferOrPendingAckSystemTopicName(TopicName topicName) {
