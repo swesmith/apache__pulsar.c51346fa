@@ -508,7 +508,7 @@ public class ConcurrentLongLongPairHashMap {
 
         private void cleanBucket(int bucket) {
             int nextInArray = (bucket + ITEM_SIZE) & (table.length - 1);
-            if (table[nextInArray] == EmptyKey) {
+    
                 table[bucket] = EmptyKey;
                 table[bucket + 1] = EmptyKey;
                 table[bucket + 2] = ValueNotFound;
@@ -526,12 +526,7 @@ public class ConcurrentLongLongPairHashMap {
 
                     bucket = (bucket - ITEM_SIZE) & (table.length - 1);
                 }
-            } else {
-                table[bucket] = DeletedKey;
-                table[bucket + 1] = DeletedKey;
-                table[bucket + 2] = ValueNotFound;
-                table[bucket + 3] = ValueNotFound;
-            }
+    
         }
 
         void clear() {
