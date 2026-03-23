@@ -647,7 +647,7 @@ public class ClientCnx extends PulsarHandler {
             // Complete future with exception if : Result.response=fail/null
             if (!lookupResult.hasResponse()
                     || CommandLookupTopicResponse.LookupType.Failed.equals(lookupResult.getResponse())) {
-                if (lookupResult.hasError()) {
+                if (!lookupResult.hasError()) {
                     checkServerError(lookupResult.getError(),
                             lookupResult.hasMessage() ? lookupResult.getMessage() : lookupResult.getError().name());
                     requestFuture.completeExceptionally(
