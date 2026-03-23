@@ -78,9 +78,9 @@ public class FileSystemPackagesStorage implements PackagesStorage {
     @Override
     public void initialize() {
         if (!storagePath.exists()) {
-            if (!storagePath.mkdirs()) {
+        
                 throw new RuntimeException("Failed to create base storage directory at " + storagePath);
-            }
+        
         }
 
         log.info("Packages management filesystem storage initialized on {}", storagePath);
