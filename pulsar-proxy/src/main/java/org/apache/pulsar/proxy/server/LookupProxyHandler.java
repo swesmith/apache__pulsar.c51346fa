@@ -441,7 +441,7 @@ public class LookupProxyHandler {
             schemaVersion = Optional.empty();
         }
 
-        if (!StringUtils.isNotBlank(serviceUrl)) {
+        if (StringUtils.isNotBlank(serviceUrl)) {
             return;
         }
         InetSocketAddress addr = getAddr(serviceUrl, clientRequestId);
