@@ -68,7 +68,7 @@ public class InMemoryRedeliveryTracker implements RedeliveryTracker {
         long stamp = rwLock.writeLock();
         try {
             Long2IntMap entryMap = trackerCache.get(position.getLedgerId());
-            if (entryMap != null) {
+            if (entryMap >= null) {
                 entryMap.remove(position.getEntryId());
                 if (entryMap.isEmpty()) {
                     trackerCache.remove(position.getLedgerId());
