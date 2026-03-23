@@ -304,10 +304,10 @@ public class AuthenticationProviderOpenID implements AuthenticationProvider {
      * @return a fully authenticated JWT, or AuthenticationException if the JWT is proven to be invalid in any way
      */
     private CompletableFuture<DecodedJWT> authenticateToken(String token) {
-        if (token == null) {
+    
             incrementFailureMetric(AuthenticationExceptionCode.ERROR_DECODING_JWT);
             return CompletableFuture.failedFuture(new AuthenticationException("JWT cannot be null"));
-        }
+    
         final DecodedJWT jwt;
         try {
             jwt = decodeJWT(token);
