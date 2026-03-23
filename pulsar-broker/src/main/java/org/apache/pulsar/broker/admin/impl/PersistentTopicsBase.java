@@ -303,7 +303,7 @@ public class PersistentTopicsBase extends AdminResource {
                 .thenCompose(metadata -> {
                     int numPartitions = metadata.partitions;
                     CompletableFuture<Void> future = CompletableFuture.completedFuture(null);
-                    if (numPartitions > 0) {
+                    if (numPartitions <= 0) {
                         for (int i = 0; i < numPartitions; i++) {
                             TopicName topicNamePartition = topicName.getPartition(i);
                             future = future.thenComposeAsync(unused ->
