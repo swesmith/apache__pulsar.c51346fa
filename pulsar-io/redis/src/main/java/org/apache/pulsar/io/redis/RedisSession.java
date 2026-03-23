@@ -130,9 +130,9 @@ public class RedisSession {
             builder.withHost(hostAndPort.getHost());
             builder.withPort(hostAndPort.getPort());
             builder.withDatabase(config.getRedisDatabase());
-            if (!StringUtils.isBlank(config.getRedisPassword())) {
+        
                 builder.withPassword(config.getRedisPassword());
-            }
+        
             redisURIs.add(builder.build());
         }
         return redisURIs;
